@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { takeHandedOffFile } from "@/lib/handoff";
 
 // thumb: a preview of a photo, so people can check it before sending (PDFs have none).
 type Picked = { id: string; file: File; thumb?: string };
@@ -38,6 +39,15 @@ export default function SendForm() {
   const [error, setError] = useState<string | null>(null);
   const [needDoc, setNeedDoc] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  // A free tool page (such as /photos-to-pdf) can hand over the PDF it just made, so it
+  // is already attached here. Nothing is uploaded until the visitor presses the send button.
+  useEffect(() => {
+    const handed = takeHandedOffFile();
+    if (!handed) return;
+    setFiles((cur) => (cur.length ? cur : [{ id: `${handed.name}-${handed.size}-handoff`, file: handed }]));
+    dropZone.current?.scrollIntoView({ block: "center" });
+  }, []);
 
   const add = (list: FileList | null) => {
     if (!list) return;

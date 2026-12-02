@@ -20,7 +20,7 @@ const sections: { heading: string; body: string[] }[] = [
     body: [
       "Take a photo of each page, or pick photos you already have.",
       "Put them in order. Each photo becomes one page.",
-      "Press Make PDF. The file is saved to your phone or computer.",
+      "Press Make PDF. Then save it, share it, or fax it straight from this page.",
     ],
   },
   {

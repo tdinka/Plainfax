@@ -1,19 +1,32 @@
 "use client";
 // The form on /photos-to-pdf. The PDF is made in the browser (the PDF code is only
 // loaded when the button is pressed), so the photos never reach the server.
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MAX_DOC_PAGES, PRICE_TIERS, formatPrice } from "@/lib/config";
+import { handOffFile } from "@/lib/handoff";
 
 type Picked = { id: number; file: File; thumb: string };
+type Result = { file: File; pages: number };
+
+function size(bytes: number): string {
+  return bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
 
 let nextId = 1;
 
 export default function PhotosToPdfMaker() {
   const [photos, setPhotos] = useState<Picked[]>([]);
   const [busy, setBusy] = useState(false);
-  const [made, setMade] = useState(false);
+  // The finished PDF. It is cleared whenever the photos change, so the buttons below
+  // never offer a PDF that no longer matches the list.
+  const [result, setResult] = useState<Result | null>(null);
+  // Phones get their share menu (Save to Files, Mail, Print); computers get a download.
+  const [canShare, setCanShare] = useState(false);
+  const [onPhone, setOnPhone] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+  const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
   const latest = useRef<Picked[]>([]);
   latest.current = photos;
@@ -24,7 +37,7 @@ export default function PhotosToPdfMaker() {
   function add(list: FileList | null) {
     if (!list) return;
     setError("");
-    setMade(false);
+    setResult(null);
     const room = MAX_DOC_PAGES - photos.length;
     const chosen = Array.from(list).filter((f) => f.type.startsWith("image/"));
     if (chosen.length < list.length) setError("Only photos can be added here (JPG or PNG).");
@@ -33,7 +46,7 @@ export default function PhotosToPdfMaker() {
   }
 
   function remove(id: number) {
-    setMade(false);
+    setResult(null);
     setPhotos((p) => {
       const gone = p.find((x) => x.id === id);
       if (gone) URL.revokeObjectURL(gone.thumb);
@@ -42,7 +55,7 @@ export default function PhotosToPdfMaker() {
   }
 
   function moveUp(i: number) {
-    setMade(false);
+    setResult(null);
     setPhotos((p) => {
       const next = [...p];
       [next[i - 1], next[i]] = [next[i], next[i - 1]];
@@ -60,15 +73,12 @@ export default function PhotosToPdfMaker() {
     try {
       const { buildPhotoPdf } = await import("@/lib/photosToPdf");
       const bytes = await buildPhotoPdf(photos.map((p) => p.file));
-      const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "pages.pdf";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      setMade(true);
+      const file = new File([bytes as BlobPart], "pages.pdf", { type: "application/pdf" });
+      const phone = window.matchMedia("(pointer: coarse)").matches;
+      setOnPhone(phone);
+      setCanShare(phone && typeof navigator.canShare === "function" && navigator.canShare({ files: [file] }));
+      setSaved(false);
+      setResult({ file, pages: photos.length });
     } catch (e) {
       const name = e instanceof Error && "fileName" in e ? String((e as { fileName: unknown }).fileName) : "";
       setError(
@@ -79,6 +89,37 @@ export default function PhotosToPdfMaker() {
     } finally {
       setBusy(false);
     }
+  }
+
+  function download(file: File) {
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    setSaved(true);
+  }
+
+  async function saveOrShare() {
+    if (!result) return;
+    if (!canShare) return download(result.file);
+    try {
+      await navigator.share({ files: [result.file], title: "Scanned pages" });
+      setSaved(true);
+    } catch (e) {
+      // Closing the share menu without choosing anything is not an error.
+      if (!(e instanceof DOMException && e.name === "AbortError")) download(result.file);
+    }
+  }
+
+  // Carries the PDF to the fax form on the home page, already attached.
+  function fax() {
+    if (!result) return;
+    handOffFile(result.file);
+    router.push("/?ref=photos-to-pdf");
   }
 
   return (
@@ -152,24 +193,47 @@ export default function PhotosToPdfMaker() {
         </p>
       )}
 
-      <div className="mt-5">
-        <button type="submit" className="btn-send" disabled={busy}>
-          {busy ? "Making your PDF…" : "Make PDF"}
-        </button>
-      </div>
-      <p className="mt-3 text-xs text-ink-faint">Free, no sign-up, no watermark. Made on your device: your photos aren&apos;t sent to us.</p>
-
-      {made && (
-        <div className="mt-5 rounded-lg border border-line bg-signal-50 p-4 text-sm" role="status">
-          <p className="font-medium">Your PDF is in your downloads.</p>
-          <p className="mt-1 text-ink-soft">
-            Need to fax it? Send it from here for {formatPrice(PRICE_TIERS[0].cents)}, with no subscription and a free cover page.
-          </p>
-          <Link href="/" className="mt-2 inline-flex min-h-11 items-center font-medium underline">
-            Send a fax online
-          </Link>
+      {!result && (
+        <div className="mt-5">
+          <button type="submit" className="btn-send" disabled={busy}>
+            {busy ? "Making your PDF…" : "Make PDF"}
+          </button>
         </div>
       )}
+
+      {result && (
+        <div className="mt-5 rounded-lg border border-line bg-signal-50 p-4 text-sm" role="status">
+          <p className="font-display text-base font-semibold">Your PDF is ready</p>
+          <p className="mt-0.5 font-mono text-xs text-ink-soft">
+            {result.pages} {result.pages === 1 ? "page" : "pages"} · {size(result.file.size)}
+          </p>
+
+          <p className="mt-4 font-medium">What would you like to do with it?</p>
+          <div className="mt-2 grid gap-2">
+            <button type="button" className="btn-send w-full" onClick={saveOrShare}>
+              {canShare ? "Save or share the PDF" : "Download the PDF"}
+            </button>
+            <p className="text-xs text-ink-soft">
+              {canShare
+                ? "Opens your phone's share menu. Choose Save to Files to keep it, or Mail, Messages or Print to send it on."
+                : onPhone
+                  ? "Saves pages.pdf to your phone's downloads. On an iPhone, look in the Files app under Downloads."
+                  : "Saves pages.pdf to your Downloads folder."}
+            </p>
+            {saved && <p className="text-xs font-medium text-signal-dark">{canShare ? "Done." : "Saved to your downloads."}</p>}
+
+            <button type="button" className="btn-quiet mt-2 w-full" onClick={fax}>
+              Fax it now · {formatPrice(PRICE_TIERS[0].cents)}
+            </button>
+            <p className="text-xs text-ink-soft">
+              Takes you to the fax form with this PDF already attached. You enter the fax number there; nothing is uploaded or charged until
+              you press send.
+            </p>
+          </div>
+        </div>
+      )}
+
+      <p className="mt-3 text-xs text-ink-faint">Free, no sign-up, no watermark. Made on your device: your photos aren&apos;t sent to us.</p>
     </form>
   );
 }
