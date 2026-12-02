@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/`, priority: 1 },
     ...GUIDES.map((g) => ({ url: `${base}/${g.slug}`, priority: 0.8 })),
     { url: `${base}/fax-cover-sheet`, priority: 0.8 },
+    { url: `${base}/photos-to-pdf`, priority: 0.8 },
     { url: `${base}/terms`, priority: 0.2 },
     { url: `${base}/privacy`, priority: 0.2 },
   ];

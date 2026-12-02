@@ -84,6 +84,11 @@ export default function GuidePage({ slug }: { slug: string }) {
               </Link>
             </li>
             <li>
+              <Link href="/photos-to-pdf" className="text-ink-soft underline hover:text-ink">
+                Photos to PDF
+              </Link>
+            </li>
+            <li>
               <Link href="/#pricing" className="text-ink-soft underline hover:text-ink">
                 Pricing
               </Link>
