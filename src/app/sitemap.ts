@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/fax-cover-sheet`, priority: 0.8 },
     { url: `${base}/photos-to-pdf`, priority: 0.8 },
     { url: `${base}/fax-number-checker`, priority: 0.8 },
+    { url: `${base}/fax-us-link`, priority: 0.8 },
     { url: `${base}/terms`, priority: 0.2 },
     { url: `${base}/privacy`, priority: 0.2 },
   ];

@@ -39,6 +39,17 @@ export default function SendForm() {
   const [error, setError] = useState<string | null>(null);
   const [needDoc, setNeedDoc] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [fromLink, setFromLink] = useState(false);
+
+  // An office's "fax us" link (made on /fax-us-link) ends in ?to=2125550123, so the
+  // number is already filled in. The visitor can still see it and change it.
+  useEffect(() => {
+    const given = (new URLSearchParams(window.location.search).get("to") || "").replace(/\D/g, "");
+    const ten = given.length === 11 && given.startsWith("1") ? given.slice(1) : given;
+    if (ten.length !== 10) return;
+    setTo((cur) => cur || formatAsTyped(ten));
+    setFromLink(true);
+  }, []);
 
   // A free tool page (such as /photos-to-pdf) can hand over the PDF it just made, so it
   // is already attached here. Nothing is uploaded until the visitor presses the send button.
@@ -244,9 +255,14 @@ export default function SendForm() {
           placeholder="(212) 555-0123"
           className="field font-mono tracking-wide"
           value={to}
-          onChange={(e) => setTo(formatAsTyped(e.target.value))}
+          onChange={(e) => {
+            setTo(formatAsTyped(e.target.value));
+            setFromLink(false);
+          }}
         />
-        <p className="mt-1 text-xs text-ink-faint">US and Canada numbers.</p>
+        <p className="mt-1 text-xs text-ink-faint">
+          {fromLink ? "Filled in from the link you followed. Check it matches the office's fax number." : "US and Canada numbers."}
+        </p>
       </div>
 
       {/* 3. Cover page */}
