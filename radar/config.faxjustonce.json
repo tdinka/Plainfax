@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "Fax Just Once",
+    "url": "https://faxjustonce.com/?utm_source=community&utm_medium=reply&utm_campaign=radar"
+  },
+  "keywords": [
+    "send a fax",
+    "need to fax",
+    "fax without a fax machine",
+    "fax from my phone",
+    "fax app subscription",
+    "fax one document",
+    "fax cover sheet",
+    "where can I fax"
+  ],
+  "subreddits": [],
+  "exclude": ["hiring", "for sale", "fax server", "sip trunk", "t.38"],
+  "lookback_hours": 72,
+  "min_score": 4
+}
