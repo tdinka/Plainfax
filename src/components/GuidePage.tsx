@@ -79,6 +79,11 @@ export default function GuidePage({ slug }: { slug: string }) {
               </li>
             ))}
             <li>
+              <Link href="/fax-cover-sheet" className="text-ink-soft underline hover:text-ink">
+                Free fax cover sheet
+              </Link>
+            </li>
+            <li>
               <Link href="/#pricing" className="text-ink-soft underline hover:text-ink">
                 Pricing
               </Link>

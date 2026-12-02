@@ -55,6 +55,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {g.linkText}
               </Link>
             ))}
+            <Link href="/fax-cover-sheet" className="inline-flex min-h-11 items-center hover:text-ink">
+              Free fax cover sheet
+            </Link>
           </nav>
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>
