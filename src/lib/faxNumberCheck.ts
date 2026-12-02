@@ -1,6 +1,6 @@
 // The free fax number checker (/fax-number-checker). It only looks at how a number is
 // written: it never dials anything, and it runs in the visitor's browser.
-import { parseFaxNumber } from "@/lib/phone";
+import { OUTSIDE_US_CANADA, parseFaxNumber } from "@/lib/phone";
 
 const TOLL_FREE = new Set(["800", "833", "844", "855", "866", "877", "888"]);
 
@@ -12,31 +12,6 @@ const US_TERRITORIES: Record<string, string> = {
   "684": "American Samoa",
   "787": "Puerto Rico",
   "939": "Puerto Rico",
-};
-
-// These also start with +1, but they are other countries, so the call is international.
-const OUTSIDE_US_CANADA: Record<string, string> = {
-  "242": "the Bahamas",
-  "246": "Barbados",
-  "264": "Anguilla",
-  "268": "Antigua and Barbuda",
-  "284": "the British Virgin Islands",
-  "345": "the Cayman Islands",
-  "441": "Bermuda",
-  "473": "Grenada",
-  "649": "the Turks and Caicos Islands",
-  "658": "Jamaica",
-  "664": "Montserrat",
-  "721": "Sint Maarten",
-  "758": "Saint Lucia",
-  "767": "Dominica",
-  "784": "Saint Vincent and the Grenadines",
-  "809": "the Dominican Republic",
-  "829": "the Dominican Republic",
-  "849": "the Dominican Republic",
-  "868": "Trinidad and Tobago",
-  "869": "Saint Kitts and Nevis",
-  "876": "Jamaica",
 };
 
 export type NumberCheck =
@@ -110,15 +85,15 @@ export function checkFaxNumber(input: string): NumberCheck {
     };
   }
 
-  const parsed = parseFaxNumber(core);
-  if (!parsed.ok) {
-    return { ok: false, problem: parsed.error, tip: "Compare it with the number the office gave you, one digit at a time." };
-  }
-
   const area = core.slice(0, 3);
   const exchange = core.slice(3, 6);
   const line = core.slice(6);
+  // Numbers in other +1 countries are refused by the fax form, but here they get a fuller answer.
   const outside = OUTSIDE_US_CANADA[area] ?? null;
+  const parsed = outside && /[2-9]/.test(exchange[0]) ? null : parseFaxNumber(core);
+  if (parsed && !parsed.ok) {
+    return { ok: false, problem: parsed.error, tip: "Compare it with the number the office gave you, one digit at a time." };
+  }
 
   if (TOLL_FREE.has(area)) notes.push("This is a toll-free number: the office that owns it pays for the call.");
   if (US_TERRITORIES[area]) notes.push(`Area code ${area} is ${US_TERRITORIES[area]}. It's dialed like any other US number.`);

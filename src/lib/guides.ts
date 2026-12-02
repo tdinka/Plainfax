@@ -458,6 +458,187 @@ export const GUIDES: Guide[] = [
     ],
     linkText: "Cost to fax",
   },
+  {
+    // Store and library prices come from third-party price surveys, like the cost-to-fax page.
+    // Recheck them when that page is rechecked.
+    slug: "fax-near-me",
+    metaTitle: `Where can I send a fax near me? Stores, libraries and online | ${APP_NAME}`,
+    description: `The UPS Store, FedEx Office, Staples, Office Depot and many public libraries send faxes, usually for about $1.50 to $3 for the first page. Or send it from your phone for ${price}.`,
+    eyebrow: "Fax near me",
+    title: "Where to send a fax near you",
+    answer: [
+      "Where can I send a fax near me?",
+      `The UPS Store, FedEx Office, Staples and Office Depot send faxes at the counter, and many public libraries do too. Stores usually charge about $1.50 to $3 for the first page. If you have a phone or computer, you can also send it from where you are for ${price}.`,
+    ],
+    intro: "Prices and hours vary by location, so call before you make the trip. Here is what each option costs, and when each one makes sense.",
+    steps: [
+      "Take a photo of each page with your phone, or upload a PDF.",
+      "Enter the US or Canada fax number, and add a free cover page if you want one.",
+      "See the exact price before you pay. Nothing renews.",
+      "Watch it go through, then download a delivery confirmation.",
+    ],
+    sections: [
+      {
+        heading: "Places that send faxes (prices checked December 2026)",
+        body: [
+          "The UPS Store: about $2 to $3 for the first page, then about $1 to $2 for each page after. Each store is independently owned and sets its own prices.",
+          "FedEx Office: about $1.89 to $2.49 for the first page, then about $1.59 to $2.19 for each page after.",
+          "Staples: about $1.79 for the first page and $1.59 for each page after for a local fax, and more for long distance.",
+          "Office Depot and OfficeMax: about $1.49 to $1.99 for the first page of a local fax.",
+          "Public libraries: often about 25 cents to $2 a page, and free at some branches. Many limit how many pages you can send in a day.",
+          "These come from published price surveys, not the stores themselves. Ask your local store or library for its current price.",
+        ],
+      },
+      {
+        heading: "When a store or library is the better choice",
+        body: [
+          "Your library sends faxes free or for a few cents a page, and it's open when you need it.",
+          "You want to pay in cash.",
+          "You have the paper in your hand and no phone, scanner or computer to send it from.",
+        ],
+      },
+      {
+        heading: "When sending it online is easier",
+        body: [
+          "It's evening or the weekend and the counter is closed.",
+          `Your fax is more than a page or two. Up to 10 pages cost ${price} here, however many of the 10 you use.`,
+          "You want proof it arrived: you get a delivery confirmation to download, and an automatic refund if it can't be delivered.",
+        ],
+      },
+      {
+        heading: "Before you go to a store",
+        body: [
+          "Call ahead for the price per page and the hours of the fax counter.",
+          "Bring the full fax number, with the area code.",
+          "Ask for the confirmation page after it sends, and keep it.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Can I fax from my phone instead?", "Yes. Take a photo of each page on this page, enter the fax number, and pay once. You don't need an app or an account."],
+      ["Does the post office send faxes?", "US Postal Service counters generally don't offer faxing. Shipping stores such as The UPS Store and FedEx Office do."],
+      deliveredFaq,
+      failedFaq,
+    ],
+    linkText: "Fax near me",
+  },
+  {
+    // Fax numbers and wording come from irs.gov: Instructions for Form 2848 (rev. 09/2021),
+    // Instructions for Form SS-4 (rev. 12/2025) and the "Get an employer identification number"
+    // page, all read on 2026-12-02. The IRS says the numbers may change without notice, so
+    // recheck them before relying on this page, and update the month in the headings.
+    slug: "fax-to-irs",
+    metaTitle: `How to fax the IRS: fax numbers for Form 2848 and Form SS-4 | ${APP_NAME}`,
+    description: `The IRS takes Form 2848 (power of attorney) and Form SS-4 (EIN application) by fax. See the official fax numbers and send yours from a phone or computer for ${price}.`,
+    eyebrow: "Fax to the IRS",
+    title: "How to fax a form to the IRS",
+    answer: [
+      "Can you fax documents to the IRS?",
+      "Yes, for some forms. The IRS publishes fax numbers for Form 2848 (power of attorney) and Form SS-4 (applying for an EIN). If an IRS letter or an IRS employee gave you a fax number, use that one. The IRS's filing pages for tax returns list mailing addresses and e-filing, not fax numbers.",
+    ],
+    intro: `Find the right number below, check it against the form's instructions on IRS.gov, then send your signed form for ${price} and keep the delivery confirmation.`,
+    steps: [
+      "Fill in and sign the form, then upload it as a PDF or take a photo of each page.",
+      "Enter the IRS fax number for your form and state.",
+      `Pay ${price} once for up to 10 pages.`,
+      "Download the delivery confirmation and keep it with your records.",
+    ],
+    sections: [
+      {
+        heading: "Form 2848, power of attorney (checked December 2026)",
+        body: [
+          "Fax 855-214-7519 if you live in Alabama, Arkansas, Connecticut, Delaware, the District of Columbia, Florida, Georgia, Illinois, Indiana, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Mississippi, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee, Vermont, Virginia or West Virginia.",
+          "Fax 855-214-7522 if you live in Alaska, Arizona, California, Colorado, Hawaii, Idaho, Iowa, Kansas, Minnesota, Missouri, Montana, Nebraska, Nevada, New Mexico, North Dakota, Oklahoma, Oregon, South Dakota, Texas, Utah, Washington, Wisconsin or Wyoming.",
+          "Fax 855-772-3156 if you live in Puerto Rico, Guam, the US Virgin Islands, American Samoa or the Northern Mariana Islands, have an APO or FPO address, or live outside the United States. For faxes sent from outside the US, the IRS also lists 304-707-9785.",
+          "If you check the box on line 4 of the form, the instructions say to send it to the IRS office handling that matter instead.",
+          "A Form 2848 signed with an electronic signature has to be submitted online, not faxed, according to the instructions.",
+        ],
+      },
+      {
+        heading: "Form SS-4, applying for an EIN (checked December 2026)",
+        body: [
+          "Fax 855-641-6935 if your principal place of business is in one of the 50 states or the District of Columbia.",
+          "Fax 855-215-1627 from within the US if you have no legal residence or principal place of business in any state.",
+          "The IRS faxes the EIN back in about 4 business days, to the fax number you write on the form. This site only sends faxes, so you need a number that can receive the reply. If you don't have one, look at the online EIN application on IRS.gov.",
+        ],
+      },
+      {
+        heading: "Before you send",
+        body: [
+          "The IRS says these numbers may change without notice. Check the current instructions at IRS.gov/Form2848 or IRS.gov/FormSS4 first.",
+          "Sign the form before you send it.",
+          "Check the fax number digit by digit. A delivered fax can't be refunded, and a wrong digit sends your tax details to someone else.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Can I fax my tax return to the IRS?", "The IRS's instructions for filing a return list e-filing and mailing addresses, not fax numbers. Fax a return only if an IRS employee asked you to and gave you the number."],
+      ["An IRS letter gave me a fax number. Can I use this site?", "Yes, if it's a US number. Enter the number from your letter and include the letter's reference number on your pages or cover page."],
+      [
+        "What happens to my form after it's sent?",
+        "It's deleted from our servers as soon as the fax is delivered or the attempt ends. The status page keeps only the fax number, page count and file names.",
+      ],
+      deliveredFaq,
+      failedFaq,
+    ],
+    linkText: "Fax to the IRS",
+  },
+  {
+    // Wording comes from ssa.gov, read on 2026-12-02: the Forms page ("You can also fax or mail
+    // any paper form to your local office, unless otherwise instructed by the form") and the
+    // 2025-05-01 blog post on contacting Social Security (office locator shows the fax number).
+    slug: "fax-to-social-security",
+    metaTitle: `How to fax documents to a Social Security office | ${APP_NAME}`,
+    description: `Social Security accepts paper forms by fax at your local office. Find the office's fax number with the SSA office locator, then send your pages from a phone or computer for ${price}.`,
+    eyebrow: "Fax to Social Security",
+    title: "How to fax a form to Social Security",
+    answer: [
+      "Can you fax documents to Social Security?",
+      "Yes. Social Security says you can fax or mail any paper form to your local office, unless the form tells you otherwise. Each local office has its own fax number, which you find with the office locator on ssa.gov.",
+    ],
+    intro: `Look up your office's fax number, then upload or photograph your pages and send them for ${price}, with a delivery confirmation you can keep.`,
+    steps: [
+      "Find your local office's fax number with the office locator at ssa.gov/locator.",
+      "Fill in and sign your form, then upload it as a PDF or take a photo of each page.",
+      "Enter the office's fax number, and add a free cover page with your name and phone number.",
+      `Pay ${price} once and download the delivery confirmation.`,
+    ],
+    sections: [
+      {
+        heading: "Finding your office's fax number",
+        body: [
+          "Go to ssa.gov/locator and enter your ZIP code.",
+          "Open your local office. The fax number is listed with its contact numbers.",
+          "If a letter from Social Security gives a fax number, use the number in the letter.",
+        ],
+      },
+      {
+        heading: "Before you send",
+        body: [
+          "Read the form first. Social Security says to fax or mail paper forms unless the form itself says otherwise.",
+          "If your letter came with a cover sheet, fax it as the first page so your pages reach the right file.",
+          "A fax is a copy. If Social Security asked to see an original document, a fax won't replace it. Check your letter or call the office.",
+          "Check the fax number digit by digit. A delivered fax can't be refunded, and a wrong digit sends your details to someone else.",
+        ],
+      },
+      {
+        heading: "Other ways to send forms",
+        body: [
+          "Social Security also lets you upload some forms online, mail them, or bring them to an office. Some offices have drop-off boxes.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Is there one fax number for all of Social Security?", "Forms go to your local office, and each office has its own fax number. Use the office locator on ssa.gov to find yours."],
+      [
+        "What happens to my form after it's sent?",
+        "It's deleted from our servers as soon as the fax is delivered or the attempt ends. The status page keeps only the fax number, page count and file names.",
+      ],
+      deliveredFaq,
+      failedFaq,
+    ],
+    linkText: "Fax to Social Security",
+  },
 ];
 
 export function getGuide(slug: string): Guide {
