@@ -26,6 +26,12 @@ DRAFT → (paid) PAID → SENDING → DELIVERED, or → FAILED + refund.
 - Webhooks: `/api/webhooks/stripe` (signature checked with `STRIPE_WEBHOOK_SECRET`) and `/api/webhooks/telnyx` (Ed25519 signature with `TELNYX_PUBLIC_KEY`).
 - Mock line: numbers ending 0000 fail on purpose; others deliver after ~6 s.
 
+## Stats (no web page)
+- The old password-protected `/stats` page was removed on 2026-12-07. The numbers now come from `scripts/stats.mjs`, which Claude runs when Tsega asks for her stats, then shows the result in chat.
+- Live numbers: `railway run node scripts/stats.mjs` (the Railway CLI is signed in and linked; it supplies the Cloudflare settings and `STATS_TEST_NUMBERS`). Practice database: `node scripts/stats.mjs --local`.
+- The script only reads: it opens the database read-only and stops if the database doesn't confirm that. This is the one allowed way to touch the production database from this Mac. Keep it read-only.
+- To leave a new device of hers out of the visit counts, she opens faxjustonce.com/#owner on it once.
+
 ## Working with Tsega
 - She is early in her technical journey: explain every terminal command before running it, one step at a time, in plain words, and say clearly when she needs to do something herself (Stripe, Telnyx, Railway, GitHub Desktop).
 - Git: she commits and pushes through GitHub Desktop. Don't run `git commit`/`git push` unless she asks; say what to look for in the diff.
