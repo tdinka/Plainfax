@@ -95,7 +95,6 @@ export function jpegRotation(bytes: Uint8Array): 0 | 90 | 180 | 270 {
 }
 
 export async function buildDocument(files: UploadedFile[]): Promise<{ doc: PDFDocument; pageCount: number }> {
-  if (!files.length) throw new UserFacingError("Add at least one file to fax.", "no_file");
   const out = await PDFDocument.create();
 
   for (const file of files) {
@@ -178,6 +177,36 @@ function wrap(text: string, font: PDFFont, size: number, width: number): string[
     lines.push(line);
   }
   return lines;
+}
+
+/**
+ * Turns a fax typed on the page into plain letter-size pages at the front of the
+ * document. Unlike the cover page, letters the font can't draw are refused instead
+ * of becoming "?", so nobody pays to send a garbled letter.
+ */
+export async function addTypedPages(doc: PDFDocument, typed: string) {
+  const clean = typed
+    .normalize("NFC")
+    .replace(/\t/g, "    ")
+    .replace(/[\u2022\u25CF\u25E6]/g, "-")
+    .replace(/[\u2000-\u200A\u202F]/g, " ")
+    .replace(/[\u200B-\u200D\u2060\uFE0F\uFEFF\u00AD]/g, "")
+    .trim();
+  const text = toFaxSafeText(clean, Infinity);
+  const bad = [...new Set([...clean].filter((c) => c !== "?" && toFaxSafeText(c) === "?"))];
+  if (bad.length) {
+    throw new UserFacingError(
+      `We can't print these characters in a typed fax: ${bad.slice(0, 8).join(" ")}. Remove them, or upload your letter as a PDF.`,
+      "letter_characters",
+    );
+  }
+  const reg = await doc.embedFont(StandardFonts.Helvetica);
+  const lines = wrap(text, reg, 12, 468);
+  const perPage = 40;
+  for (let start = 0, at = 0; start < lines.length; start += perPage, at++) {
+    const page = doc.insertPage(at, LETTER);
+    lines.slice(start, start + perPage).forEach((line, i) => page.drawText(line, { x: 72, y: 708 - i * 16, size: 12, font: reg }));
+  }
 }
 
 function field(page: PDFPage, label: string, value: string, y: number, fonts: { bold: PDFFont; reg: PDFFont }) {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { MAX_LETTER_CHARS } from "@/lib/config";
 import { takeHandedOffFile } from "@/lib/handoff";
 
 // thumb: a preview of a photo, so people can check it before sending (PDFs have none).
@@ -31,6 +32,9 @@ export default function SendForm() {
   const cameraInput = useRef<HTMLInputElement>(null);
   const dropZone = useRef<HTMLDivElement>(null);
   const [files, setFiles] = useState<Picked[]>([]);
+  const typedInput = useRef<HTMLTextAreaElement>(null);
+  const [typing, setTyping] = useState(false);
+  const [typed, setTyped] = useState("");
   const [dragging, setDragging] = useState(false);
   const [to, setTo] = useState("");
   const [email, setEmail] = useState("");
@@ -89,16 +93,15 @@ export default function SendForm() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!files.length) {
-      // People often press the main button first, expecting it to ask for the
-      // document, so open the file chooser instead of only showing an error.
-      // (On iPhone and Android it also offers the camera and photo library.)
-      // The reminder shows in the document box, which is scrolled into view.
+    if (!files.length && !typed.trim()) {
+      // People often press the main button first, before adding anything. Show the
+      // document box with a reminder. It doesn't open the file chooser by itself,
+      // because that would cover the "Type it instead" choice.
       report("no_file");
       setError(null);
       setNeedDoc(true);
       dropZone.current?.scrollIntoView({ block: "center" });
-      fileInput.current?.click();
+      typedInput.current?.focus({ preventScroll: true });
       return;
     }
     if (digits.length !== 10) {
@@ -109,6 +112,7 @@ export default function SendForm() {
     setError(null);
     const form = new FormData();
     files.forEach((f) => form.append("files", f.file));
+    if (typed.trim()) form.append("typed", typed);
     form.append("to", to);
     form.append("email", email);
     // Ads link with ?ref=gads; saved with the fax so the stats page can count ad sales.
@@ -158,7 +162,7 @@ export default function SendForm() {
         >
           {needDoc && (
             <p role="alert" className="mb-2 text-sm font-medium text-alert">
-              First, add the document you want to fax.
+              {typing ? "First, type your fax or add a file." : "First, add your document, or type your fax here."}
             </p>
           )}
           <p className="hidden text-sm text-ink-soft sm:block">Drop a PDF or photos here, or</p>
@@ -171,6 +175,18 @@ export default function SendForm() {
             <button type="button" className="btn-quiet sm:hidden" onClick={() => cameraInput.current?.click()}>
               {files.length ? "Add next page" : "Take a photo"}
             </button>
+            {!typing && (
+              <button
+                type="button"
+                className="btn-quiet"
+                onClick={() => {
+                  setTyping(true);
+                  setNeedDoc(false);
+                }}
+              >
+                Type it instead
+              </button>
+            )}
           </div>
           <p className="mt-3 text-xs text-ink-faint">PDF, JPG or PNG · up to 50 pages · 20 MB total</p>
           <input
@@ -198,6 +214,44 @@ export default function SendForm() {
             }}
           />
         </div>
+
+        {typing && (
+          <div className="mt-3">
+            <div className="flex items-center justify-between">
+              <label htmlFor="typed" className="label mb-0">
+                Type your fax
+              </label>
+              <button
+                type="button"
+                className="flex h-11 items-center rounded-md px-2 text-xs text-alert hover:bg-alert-50"
+                onClick={() => {
+                  setTyped("");
+                  setTyping(false);
+                }}
+              >
+                Remove
+              </button>
+            </div>
+            <textarea
+              ref={typedInput}
+              id="typed"
+              rows={9}
+              autoFocus
+              maxLength={MAX_LETTER_CHARS}
+              className="field"
+              placeholder={"To whom it may concern,\n\n..."}
+              value={typed}
+              onChange={(e) => {
+                setTyped(e.target.value);
+                setNeedDoc(false);
+                setError(null);
+              }}
+            />
+            <p className="mt-1 text-xs text-ink-faint">
+              {files.length ? "Sent as plain typed pages, before your files." : "Sent as a plain typed page. No file needed."}
+            </p>
+          </div>
+        )}
 
         {files.length > 0 && (
           <>

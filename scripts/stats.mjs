@@ -32,6 +32,8 @@ const FORM_ERROR_KINDS = {
   password_pdf: "Password-protected PDF",
   unreadable_pdf: "PDF couldn't be read",
   cover_too_long: "Cover page text too long",
+  letter_too_long: "Typed fax too long",
+  letter_characters: "Typed fax had characters we can't print",
   rate_limit: "Too many faxes in an hour",
   bad_upload: "Upload couldn't be read",
   server: "Something broke on our side",
@@ -196,7 +198,7 @@ async function main() {
       orderBy: { createdAt: "desc" },
       take: 25,
       select: {
-        createdAt: true, status: true, toNumber: true, totalPages: true, priceCents: true, refundedAt: true, attempts: true,
+        createdAt: true, status: true, toNumber: true, totalPages: true, priceCents: true, refundedAt: true, attempts: true, fileNames: true,
         events: { where: { type: "source" }, select: { detail: true } },
       },
     }),
@@ -246,7 +248,7 @@ async function main() {
           `...${f.toNumber.slice(-4)}`,
           String(f.totalPages),
           money(f.priceCents),
-          [testNumbers.includes(f.toNumber) && "your test, not counted", f.events[0] && `from ${f.events[0].detail}`, f.refundedAt && "refunded", f.attempts > 1 && `${f.attempts} attempts`]
+          [testNumbers.includes(f.toNumber) && "your test, not counted", f.events[0] && `from ${f.events[0].detail}`, f.fileNames.startsWith("Typed fax") && "typed on the page", f.refundedAt && "refunded", f.attempts > 1 && `${f.attempts} attempts`]
             .filter(Boolean)
             .join(", "),
         ]),

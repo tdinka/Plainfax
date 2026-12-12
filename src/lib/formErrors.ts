@@ -16,6 +16,8 @@ export const FORM_ERROR_KINDS = {
   password_pdf: "Password-protected PDF",
   unreadable_pdf: "PDF couldn't be read",
   cover_too_long: "Cover page text too long",
+  letter_too_long: "Typed fax too long",
+  letter_characters: "Typed fax had characters we can't print",
   rate_limit: "Too many faxes in an hour",
   bad_upload: "Upload couldn't be read",
   server: "Something broke on our side",

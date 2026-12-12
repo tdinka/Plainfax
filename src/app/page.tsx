@@ -4,7 +4,7 @@ import { APP_NAME, PRICE_TIERS, formatPrice } from "@/lib/config";
 export const metadata = { alternates: { canonical: "/" } };
 
 const steps = [
-  ["Upload", "A PDF from your computer, or snap photos of the pages with your phone."],
+  ["Add your document", "Upload a PDF, snap photos of the pages with your phone, or type your fax right here."],
   ["Enter the number", "Any US or Canada fax number. Add a free cover page if you like."],
   ["Pay once and track it", "Watch it go through live, then download a delivery confirmation."],
 ];
@@ -51,7 +51,7 @@ export default function Home() {
             {formatPrice(PRICE_TIERS[0].cents)}. <span className="inline-block">No subscription.</span>
           </h1>
           <p className="mt-5 max-w-[52ch] text-lg text-ink-soft">
-            Snap photos of the pages or upload a PDF, and it's sent in about a minute. Works on a computer too. If it can't be delivered, your money comes back automatically.
+            Snap photos of the pages, upload a PDF, or just type it, and it's sent in about a minute. Works on a computer too. If it can't be delivered, your money comes back automatically.
           </p>
           <ul className="mt-6 space-y-2 text-sm">
             {[

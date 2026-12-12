@@ -8,6 +8,7 @@ export const SITE_URL = "https://faxjustonce.com";
 
 export const MAX_DOC_PAGES = 50;
 export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024; // 20 MB total
+export const MAX_LETTER_CHARS = 15000; // a fax typed on the page instead of uploaded, about 5 pages
 export const MAX_ATTEMPTS = 2; // first try + one automatic retry
 export const DRAFTS_PER_HOUR_PER_VISITOR = 20;
 // Unpaid uploads lose their document after this long. The cleanup runs hourly,

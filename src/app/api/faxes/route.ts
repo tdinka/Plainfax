@@ -3,9 +3,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { DRAFTS_PER_HOUR_PER_VISITOR, MAX_DOC_PAGES, MAX_UPLOAD_BYTES, priceForPages } from "@/lib/config";
+import { DRAFTS_PER_HOUR_PER_VISITOR, MAX_DOC_PAGES, MAX_LETTER_CHARS, MAX_UPLOAD_BYTES, priceForPages } from "@/lib/config";
 import { parseFaxNumber, formatFaxNumber } from "@/lib/phone";
-import { addCoverPage, buildDocument, UserFacingError, type UploadedFile } from "@/lib/pdf";
+import { addCoverPage, addTypedPages, buildDocument, UserFacingError, type UploadedFile } from "@/lib/pdf";
 import { hashIp, newToken } from "@/lib/tokens";
 import { recordFormError, type FormErrorKind } from "@/lib/formErrors";
 
@@ -53,7 +53,12 @@ export async function POST(req: Request) {
   }
 
   const entries = form.getAll("files").filter((f): f is File => typeof f !== "string");
-  if (!entries.length) return fail("Add at least one file to fax.", "no_file");
+  // A fax typed on the page. It can go alone or in front of uploaded files.
+  const typed = String(form.get("typed") || "").replace(/\r\n?/g, "\n").trim();
+  if (!entries.length && !typed) return fail("Add a file or type your fax first.", "no_file");
+  if (typed.length > MAX_LETTER_CHARS) {
+    return fail(`Typed faxes are limited to ${MAX_LETTER_CHARS.toLocaleString("en-US")} characters. Upload longer letters as a PDF.`, "letter_too_long");
+  }
   if (entries.length > 20) return fail("You can attach up to 20 files per fax.", "too_many_files");
   const total = entries.reduce((n, f) => n + f.size, 0);
   if (total > MAX_UPLOAD_BYTES) return fail("Files are limited to 20 MB in total. Try a smaller scan or fewer photos.", "too_big");
@@ -69,7 +74,9 @@ export async function POST(req: Request) {
     const files: UploadedFile[] = await Promise.all(
       entries.map(async (f) => ({ name: f.name || "file", type: f.type || "", bytes: new Uint8Array(await f.arrayBuffer()) })),
     );
-    const { doc, pageCount } = await buildDocument(files);
+    const { doc } = await buildDocument(files);
+    if (typed) await addTypedPages(doc, typed);
+    const pageCount = doc.getPages().length;
     if (pageCount > MAX_DOC_PAGES) {
       throw new UserFacingError(`That's ${pageCount} pages. Faxes are limited to ${MAX_DOC_PAGES} pages, so split it into two.`, "too_many_pages");
     }
@@ -86,7 +93,7 @@ export async function POST(req: Request) {
         totalPages,
         hasCover: wantsCover,
         priceCents: priceForPages(pageCount),
-        fileNames: files.map((f) => f.name).join(", ").slice(0, 500),
+        fileNames: [...(typed ? ["Typed fax"] : []), ...files.map((f) => f.name)].join(", ").slice(0, 500),
         pdf: Buffer.from(pdf),
         email: email || null,
         ipHash,
