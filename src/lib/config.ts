@@ -16,9 +16,9 @@ export const UNPAID_DOCUMENT_LIFETIME_MS = 23 * 60 * 60 * 1000;
 
 // Price tiers by document pages (the cover page is free).
 export const PRICE_TIERS = [
-  { upTo: 10, cents: 299 },
-  { upTo: 25, cents: 499 },
-  { upTo: 50, cents: 799 },
+  { upTo: 10, cents: 199 },
+  { upTo: 25, cents: 399 },
+  { upTo: 50, cents: 599 },
 ] as const;
 
 export function priceForPages(pages: number): number {
