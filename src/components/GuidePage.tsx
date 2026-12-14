@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SendForm from "@/components/SendForm";
+import { PRICE_LINE } from "@/lib/config";
 import { GUIDES, getGuide } from "@/lib/guides";
 
 export function guideMetadata(slug: string): Metadata {
@@ -14,11 +15,21 @@ export default function GuidePage({ slug }: { slug: string }) {
 
   return (
     <>
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-8 pt-10 sm:px-6 lg:grid-cols-[1fr,minmax(0,460px)] lg:gap-14 lg:pt-16">
+      {/* Phones and tablets: headline, price line, form, then the explanation, so the upload
+          buttons are on the first screen. Computers: text on the left, form on the right. */}
+      <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-8 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[1fr,minmax(0,460px)] lg:grid-rows-[auto,1fr] lg:gap-x-14 lg:gap-y-0 lg:pt-16">
         <div className="min-w-0 lg:pt-6">
           <p className="eyebrow">{g.eyebrow}</p>
-          <h1 className="mt-3 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">{g.title}</h1>
-          <p className="mt-5 max-w-[52ch] text-lg">
+          <h1 className="mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight sm:text-5xl">{g.title}</h1>
+          {!g.answerFirst && <p className="mt-3 text-ink-soft lg:hidden">{PRICE_LINE}</p>}
+        </div>
+
+        <div className={`min-w-0 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 ${g.answerFirst ? "order-last" : ""}`}>
+          <SendForm />
+        </div>
+
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+          <p className="max-w-[52ch] text-lg lg:mt-5">
             <strong className="font-semibold">{g.answer[0]}</strong> {g.answer[1]}
           </p>
           <p className="mt-3 max-w-[52ch] text-ink-soft">{g.intro}</p>
@@ -30,10 +41,6 @@ export default function GuidePage({ slug }: { slug: string }) {
               </li>
             ))}
           </ol>
-        </div>
-
-        <div className="min-w-0">
-          <SendForm />
         </div>
       </section>
 

@@ -32,6 +32,9 @@ export function formatPrice(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
+// The one line phones show between the headline and the send form.
+export const PRICE_LINE = `${formatPrice(PRICE_TIERS[0].cents)} once for up to ${PRICE_TIERS[0].upTo} pages. No account, no subscription.`;
+
 export function appUrl(): string {
   return (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
 }

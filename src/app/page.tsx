@@ -43,14 +43,23 @@ const faqs: [string, string][] = [
 export default function Home() {
   return (
     <>
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-8 pt-10 sm:px-6 lg:grid-cols-[1fr,minmax(0,460px)] lg:gap-14 lg:pt-16">
+      {/* Phones and tablets: the form comes right after the headline (see GuidePage). */}
+      <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-8 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[1fr,minmax(0,460px)] lg:grid-rows-[auto,1fr] lg:gap-x-14 lg:gap-y-0 lg:pt-16">
         <div className="min-w-0 lg:pt-6">
           <p className="eyebrow">Send a fax online</p>
           <h1 className="mt-3 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
             Fax from your phone.<br />
             {formatPrice(PRICE_TIERS[0].cents)}. <span className="inline-block">No subscription.</span>
           </h1>
-          <p className="mt-5 max-w-[52ch] text-lg text-ink-soft">
+          <p className="mt-3 text-ink-soft lg:hidden">Up to {PRICE_TIERS[0].upTo} pages. No account, no app. Refunded if it can't be delivered.</p>
+        </div>
+
+        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <SendForm />
+        </div>
+
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+          <p className="max-w-[52ch] text-lg text-ink-soft lg:mt-5">
             Snap photos of the pages, upload a PDF, or just type it, and it's sent in about a minute. Works on a computer too. If it can't be delivered, your money comes back automatically.
           </p>
           <ul className="mt-6 space-y-2 text-sm">
@@ -85,10 +94,6 @@ export default function Home() {
               </tbody>
             </table>
           </div>
-        </div>
-
-        <div className="min-w-0">
-          <SendForm />
         </div>
       </section>
 

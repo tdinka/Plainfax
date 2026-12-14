@@ -15,6 +15,8 @@ export type Guide = {
   steps: string[];
   sections: { heading: string; body: string[] }[];
   faqs: [string, string][];
+  // Look-up pages (prices, fax numbers): phones show the answer before the send form.
+  answerFirst?: boolean;
   linkText: string; // how other pages link to this one
 };
 
@@ -285,9 +287,9 @@ export const GUIDES: Guide[] = [
       "Can you fax from a computer?",
       "Yes. You can fax from a Mac, Windows PC or laptop through a website, with no fax machine, modem or phone line. Windows' built-in Fax and Scan only works with a fax modem plugged into a phone line.",
     ],
-    intro: `No fax software, modem or phone line needed. Drag your document into this page, enter the number, and send it for ${price}.`,
+    intro: `No fax software, modem or phone line needed. Add your document on this page, enter the number, and send it for ${price}.`,
     steps: [
-      "Drag a PDF onto the form, or click Choose files.",
+      "Choose a PDF or photos, or drag them onto the form.",
       "Enter the US or Canada fax number, and add a free cover page if you want one.",
       "Preview exactly what will be sent, then pay once.",
       "Watch it go through, then download a delivery confirmation.",
@@ -406,6 +408,7 @@ export const GUIDES: Guide[] = [
     // Store prices come from third-party price surveys (the chains don't publish one national
     // price). Recheck them before relying on this page, and update the month in the heading.
     slug: "cost-to-fax",
+    answerFirst: true,
     metaTitle: `How much does it cost to send a fax? Store vs online prices | ${APP_NAME}`,
     description: `Faxing at The UPS Store, FedEx Office or Staples usually costs about $1.50 to $3 for the first page, plus more for each page after. Online, send up to 10 pages for ${price} once.`,
     eyebrow: "Cost to fax",
@@ -462,6 +465,7 @@ export const GUIDES: Guide[] = [
     // Store and library prices come from third-party price surveys, like the cost-to-fax page.
     // Recheck them when that page is rechecked.
     slug: "fax-near-me",
+    answerFirst: true,
     metaTitle: `Where can I send a fax near me? Stores, libraries and online | ${APP_NAME}`,
     description: `The UPS Store, FedEx Office, Staples, Office Depot and many public libraries send faxes, usually for about $1.50 to $3 for the first page. Or send it from your phone for ${price}.`,
     eyebrow: "Fax near me",
@@ -528,6 +532,7 @@ export const GUIDES: Guide[] = [
     // page, all read on 2026-12-02. The IRS says the numbers may change without notice, so
     // recheck them before relying on this page, and update the month in the headings.
     slug: "fax-to-irs",
+    answerFirst: true,
     metaTitle: `How to fax the IRS: fax numbers for Form 2848 and Form SS-4 | ${APP_NAME}`,
     description: `The IRS takes Form 2848 (power of attorney) and Form SS-4 (EIN application) by fax. See the official fax numbers and send yours from a phone or computer for ${price}.`,
     eyebrow: "Fax to the IRS",
@@ -588,6 +593,7 @@ export const GUIDES: Guide[] = [
     // any paper form to your local office, unless otherwise instructed by the form") and the
     // 2025-05-01 blog post on contacting Social Security (office locator shows the fax number).
     slug: "fax-to-social-security",
+    answerFirst: true,
     metaTitle: `How to fax documents to a Social Security office | ${APP_NAME}`,
     description: `Social Security accepts paper forms by fax at your local office. Find the office's fax number with the SSA office locator, then send your pages from a phone or computer for ${price}.`,
     eyebrow: "Fax to Social Security",
