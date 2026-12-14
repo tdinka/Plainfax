@@ -407,6 +407,7 @@ export const GUIDES: Guide[] = [
   {
     // Store prices come from third-party price surveys (the chains don't publish one national
     // price). Recheck them before relying on this page, and update the month in the heading.
+    // The same figures are used as numbers in src/lib/faxCost.ts (/fax-cost-calculator): change both.
     slug: "cost-to-fax",
     answerFirst: true,
     metaTitle: `How much does it cost to send a fax? Store vs online prices | ${APP_NAME}`,

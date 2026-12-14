@@ -106,6 +106,11 @@ export default function GuidePage({ slug }: { slug: string }) {
               </Link>
             </li>
             <li>
+              <Link href="/fax-cost-calculator" className="text-ink-soft underline hover:text-ink">
+                Fax cost calculator
+              </Link>
+            </li>
+            <li>
               <Link href="/#pricing" className="text-ink-soft underline hover:text-ink">
                 Pricing
               </Link>
