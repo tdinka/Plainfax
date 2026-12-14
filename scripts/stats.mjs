@@ -23,7 +23,7 @@ const FORM_ERROR_KINDS = {
   number_incomplete: "Fax number too short",
   number_invalid: "Fax number not accepted",
   email_invalid: "Email address not valid",
-  too_many_files: "More than 20 files",
+  too_many_files: "Too many files",
   too_big: "Files over 20 MB",
   too_many_pages: "Over 50 pages",
   heic: "iPhone HEIC photo",

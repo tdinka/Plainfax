@@ -59,7 +59,7 @@ export async function POST(req: Request) {
   if (typed.length > MAX_LETTER_CHARS) {
     return fail(`Typed faxes are limited to ${MAX_LETTER_CHARS.toLocaleString("en-US")} characters. Upload longer letters as a PDF.`, "letter_too_long");
   }
-  if (entries.length > 20) return fail("You can attach up to 20 files per fax.", "too_many_files");
+  if (entries.length > MAX_DOC_PAGES) return fail(`You can attach up to ${MAX_DOC_PAGES} files per fax.`, "too_many_files");
   const total = entries.reduce((n, f) => n + f.size, 0);
   if (total > MAX_UPLOAD_BYTES) return fail("Files are limited to 20 MB in total. Try a smaller scan or fewer photos.", "too_big");
 

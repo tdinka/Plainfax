@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MAX_LETTER_CHARS } from "@/lib/config";
+import WebcamCapture from "@/components/WebcamCapture";
+import { MAX_DOC_PAGES, MAX_LETTER_CHARS, MAX_UPLOAD_BYTES } from "@/lib/config";
 import { takeHandedOffFile } from "@/lib/handoff";
+import { shrinkForFax } from "@/lib/photoToJpeg";
 
 // thumb: a preview of a photo, so people can check it before sending (PDFs have none).
 type Picked = { id: string; file: File; thumb?: string };
@@ -18,12 +20,26 @@ function formatAsTyped(raw: string): string {
 }
 
 // Counts an error the form caught before uploading (kind only), for the stats page.
-function report(kind: "no_file" | "number_incomplete" | "network") {
+function report(kind: "no_file" | "number_incomplete" | "too_many_files" | "too_big" | "network") {
   fetch("/api/form-errors", { method: "POST", body: JSON.stringify({ kind }), keepalive: true }).catch(() => {});
 }
 
 function size(bytes: number): string {
   return bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+// Line icons for the three ways to add a document. Decorative: the button text says it all.
+const ICONS = {
+  file: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 18v-6M9 15l3-3 3 3",
+  camera: "M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+  type: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4M13 20h7",
+};
+function Icon({ name }: { name: keyof typeof ICONS }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 flex-none text-signal" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+      <path d={ICONS[name]} />
+    </svg>
+  );
 }
 
 export default function SendForm() {
@@ -32,9 +48,13 @@ export default function SendForm() {
   const cameraInput = useRef<HTMLInputElement>(null);
   const dropZone = useRef<HTMLDivElement>(null);
   const [files, setFiles] = useState<Picked[]>([]);
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const [preparing, setPreparing] = useState(0); // photos still being shrunk
+  const [leftOut, setLeftOut] = useState(0); // files over the limit that were not added
   const typedInput = useRef<HTMLTextAreaElement>(null);
   const [typing, setTyping] = useState(false);
   const [typed, setTyped] = useState("");
+  const [webcam, setWebcam] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [to, setTo] = useState("");
   const [email, setEmail] = useState("");
@@ -64,23 +84,38 @@ export default function SendForm() {
     dropZone.current?.scrollIntoView({ block: "center" });
   }, []);
 
-  const add = (list: FileList | null) => {
+  const add = (list: FileList | File[] | null) => {
     if (!list) return;
-    const next = Array.from(list).map((file) => ({
-      id: `${file.name}-${file.size}-${Math.random()}`,
-      file,
-      thumb: file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined,
-    }));
-    setFiles((cur) => [...cur, ...next].slice(0, 20));
+    const chosen = Array.from(list);
+    if (!chosen.length) return;
+    const taken = chosen.slice(0, Math.max(0, MAX_DOC_PAGES - files.length - preparing));
+    setLeftOut(chosen.length - taken.length);
+    if (taken.length < chosen.length) report("too_many_files");
     setError(null);
     setNeedDoc(false);
+    setPreparing((n) => n + taken.length);
+    // One at a time, in the order chosen: phones can't hold many full-size photos at once.
+    queue.current = queue.current.then(async () => {
+      for (const original of taken) {
+        const file = await shrinkForFax(original);
+        const picked = {
+          id: `${file.name}-${file.size}-${Math.random()}`,
+          file,
+          thumb: file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined,
+        };
+        setFiles((cur) => [...cur, picked]);
+        setPreparing((n) => n - 1);
+      }
+    });
   };
-  const remove = (id: string) =>
+  const remove = (id: string) => {
+    setLeftOut(0);
     setFiles((cur) => {
       const gone = cur.find((f) => f.id === id);
       if (gone?.thumb) URL.revokeObjectURL(gone.thumb);
       return cur.filter((f) => f.id !== id);
     });
+  };
   const moveUp = (i: number) =>
     setFiles((cur) => {
       if (i === 0) return cur;
@@ -90,9 +125,18 @@ export default function SendForm() {
     });
 
   const digits = to.replace(/\D/g, "");
+  const total = files.reduce((n, f) => n + f.file.size, 0);
+  const tooBig = total > MAX_UPLOAD_BYTES;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (preparing) return;
+    if (tooBig) {
+      // The reminder is already showing under the document box; bring it into view.
+      report("too_big");
+      dropZone.current?.scrollIntoView({ block: "center" });
+      return;
+    }
     if (!files.length && !typed.trim()) {
       // People often press the main button first, before adding anything. Show the
       // document box with a reminder. It doesn't open the file chooser by itself,
@@ -167,23 +211,37 @@ export default function SendForm() {
           )}
           <p className="hidden text-sm text-ink-soft sm:block">Drop a PDF or photos here, or</p>
           <p className="text-sm font-medium sm:hidden">Add your document</p>
-          <div className="mt-3 flex flex-wrap justify-center gap-2">
-            <button type="button" className="btn-quiet" onClick={() => fileInput.current?.click()}>
+          <div className="mx-auto mt-3 flex max-w-[240px] flex-col gap-2">
+            <button type="button" className="btn-quiet !justify-start !gap-3" onClick={() => fileInput.current?.click()}>
+              <Icon name="file" />
               Choose files
             </button>
-            {/* Phones: one photo per page, so after the first it asks for the next one. */}
-            <button type="button" className="btn-quiet sm:hidden" onClick={() => cameraInput.current?.click()}>
-              {files.length ? "Add next page" : "Take a photo"}
-            </button>
+            {/* One photo per page, so after the first it asks for the next one. Phones and tablets
+                open their own camera; computers use the webcam panel below. */}
+            {!webcam && (
+              <button
+                type="button"
+                className="btn-quiet !justify-start !gap-3"
+                onClick={() => {
+                  if (window.matchMedia("(pointer: coarse)").matches) return cameraInput.current?.click();
+                  setWebcam(true);
+                  setNeedDoc(false);
+                }}
+              >
+                <Icon name="camera" />
+                {files.length ? "Photograph next page" : "Take a photo"}
+              </button>
+            )}
             {!typing && (
               <button
                 type="button"
-                className="btn-quiet"
+                className="btn-quiet !justify-start !gap-3"
                 onClick={() => {
                   setTyping(true);
                   setNeedDoc(false);
                 }}
               >
+                <Icon name="type" />
                 Type it instead
               </button>
             )}
@@ -214,6 +272,24 @@ export default function SendForm() {
             }}
           />
         </div>
+
+        {preparing > 0 && (
+          <p role="status" className="mt-2 text-sm text-ink-soft">
+            Getting your files ready… {preparing} to go
+          </p>
+        )}
+        {leftOut > 0 && (
+          <p role="alert" className="mt-2 rounded-lg bg-alert-50 px-3 py-2 text-sm text-alert">
+            A fax can have up to {MAX_DOC_PAGES} files, so {leftOut === 1 ? "the last one wasn't added" : `the last ${leftOut} weren't added`}. Send the rest as a second fax.
+          </p>
+        )}
+        {tooBig && (
+          <p role="alert" className="mt-2 rounded-lg bg-alert-50 px-3 py-2 text-sm text-alert">
+            Your files add up to {size(total)}, and the limit is {size(MAX_UPLOAD_BYTES)}. Remove some, or split them into two faxes.
+          </p>
+        )}
+
+        {webcam && <WebcamCapture pages={files.length + preparing} onPicture={(file) => add([file])} onClose={() => setWebcam(false)} />}
 
         {typing && (
           <div className="mt-3">
@@ -383,8 +459,8 @@ export default function SendForm() {
         </p>
       )}
 
-      <button type="submit" className="btn-send mt-5 w-full" disabled={busy}>
-        {busy ? "Preparing your fax…" : "Review price and send"}
+      <button type="submit" className="btn-send mt-5 w-full" disabled={busy || preparing > 0}>
+        {preparing > 0 ? "Getting your files ready…" : busy ? "Preparing your fax…" : "Review price and send"}
       </button>
       <p className="mt-2 text-center text-xs text-ink-faint">You'll see the exact page count and price before paying.</p>
       <p className="mt-1 text-center text-xs text-ink-faint">

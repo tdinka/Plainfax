@@ -7,7 +7,7 @@ export const FORM_ERROR_KINDS = {
   number_incomplete: "Fax number too short",
   number_invalid: "Fax number not accepted",
   email_invalid: "Email address not valid",
-  too_many_files: "More than 20 files",
+  too_many_files: "Too many files",
   too_big: "Files over 20 MB",
   too_many_pages: "Over 50 pages",
   heic: "iPhone HEIC photo",
@@ -27,7 +27,7 @@ export const FORM_ERROR_KINDS = {
 export type FormErrorKind = keyof typeof FORM_ERROR_KINDS;
 
 // Errors only the browser sees (the form stops before uploading), reported via /api/form-errors.
-export const BROWSER_ERROR_KINDS: FormErrorKind[] = ["no_file", "number_incomplete", "network"];
+export const BROWSER_ERROR_KINDS: FormErrorKind[] = ["no_file", "number_incomplete", "too_many_files", "too_big", "network"];
 
 // Never throws: counting an error must not get in the way of the visitor.
 export async function recordFormError(kind: FormErrorKind): Promise<void> {
