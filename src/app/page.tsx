@@ -1,5 +1,6 @@
+import JsonLd from "@/components/JsonLd";
 import SendForm from "@/components/SendForm";
-import { APP_NAME, PRICE_TIERS, formatPrice } from "@/lib/config";
+import { APP_NAME, PRICE_TIERS, SITE_URL, SUPPORT_EMAIL, formatPrice } from "@/lib/config";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -43,6 +44,45 @@ const faqs: [string, string][] = [
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#org`,
+              name: APP_NAME,
+              url: `${SITE_URL}/`,
+              email: SUPPORT_EMAIL,
+            },
+            { "@type": "WebSite", name: APP_NAME, url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#org` } },
+            {
+              "@type": "WebApplication",
+              name: APP_NAME,
+              url: `${SITE_URL}/`,
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Any (works in a web browser)",
+              description:
+                "Send a fax online from a phone or computer to any US or Canada fax number. Pay once per fax, no account or subscription. Automatic refund if it can't be delivered.",
+              provider: { "@id": `${SITE_URL}/#org` },
+              offers: PRICE_TIERS.map((t) => ({
+                "@type": "Offer",
+                name: `One fax, up to ${t.upTo} pages`,
+                price: (t.cents / 100).toFixed(2),
+                priceCurrency: "USD",
+              })),
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map(([q, a]) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            },
+          ],
+        }}
+      />
       {/* Phones and tablets: the form comes right after the headline (see GuidePage). */}
       <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-8 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[1fr,minmax(0,460px)] lg:grid-rows-[auto,1fr] lg:gap-x-14 lg:gap-y-0 lg:pt-16">
         <div className="min-w-0 lg:pt-6">

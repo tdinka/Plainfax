@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import SendForm from "@/components/SendForm";
-import { PRICE_LINE } from "@/lib/config";
+import { APP_NAME, PRICE_LINE, SITE_URL } from "@/lib/config";
 import { GUIDES, getGuide } from "@/lib/guides";
 
 export function guideMetadata(slug: string): Metadata {
@@ -12,9 +13,33 @@ export function guideMetadata(slug: string): Metadata {
 export default function GuidePage({ slug }: { slug: string }) {
   const g = getGuide(slug);
   const others = GUIDES.filter((o) => o.slug !== slug);
+  const faqs = [g.answer, ...g.faqs];
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "FAQPage",
+              url: `${SITE_URL}/${slug}`,
+              mainEntity: faqs.map(([q, a]) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: APP_NAME, item: `${SITE_URL}/` },
+                { "@type": "ListItem", position: 2, name: g.linkText, item: `${SITE_URL}/${slug}` },
+              ],
+            },
+          ],
+        }}
+      />
       {/* Phones and tablets: headline, price line, form, then the explanation, so the upload
           buttons are on the first screen. Computers: text on the left, form on the right. */}
       <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-8 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[1fr,minmax(0,460px)] lg:grid-rows-[auto,1fr] lg:gap-x-14 lg:gap-y-0 lg:pt-16">

@@ -278,6 +278,96 @@ export const GUIDES: Guide[] = [
     linkText: "One fax, no subscription",
   },
   {
+    slug: "fax-from-ipad",
+    metaTitle: `How to send a fax from your iPad, no app needed | ${APP_NAME}`,
+    description: `Send a fax from an iPad in Safari. Photograph the pages, pick a PDF from Files, enter the fax number, and pay ${price} once. No app, no subscription.`,
+    eyebrow: "Fax from iPad",
+    title: "Send a fax from your iPad, no app needed",
+    answer: [
+      "Can you fax from an iPad?",
+      "Yes. iPads have no built-in fax, but a website can send a fax from photos or a PDF on your iPad. You don't need a fax machine, a phone line or an app.",
+    ],
+    intro: `Open this page in Safari, photograph your pages with the iPad's camera or pick a PDF from the Files app, and send it for ${price}.`,
+    steps: [
+      "Open faxjustonce.com in Safari or any browser on your iPad.",
+      "Tap Take a photo for each page, or Choose files to pick a PDF from Files or photos from your library.",
+      "Enter the fax number, and add a free cover page if you want one.",
+      `Pay ${price} by card and watch the fax go through.`,
+    ],
+    sections: [
+      photoTips,
+      {
+        heading: "Faxing a PDF you were emailed",
+        body: [
+          "In Mail, touch and hold the attachment, then choose Save to Files.",
+          "Come back to this page, tap Choose files, and pick the PDF from the Files app.",
+        ],
+      },
+      {
+        heading: "Signing a form before you fax it",
+        body: [
+          "Open the PDF in the Files app, tap the Markup button, and sign with your finger or an Apple Pencil. Save it, then pick it here.",
+          "Some offices, such as the IRS for some forms, want a handwritten signature on paper. If so, print, sign and photograph the pages instead.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Do I need to download a fax app?", "No. It works in Safari, Chrome or any other browser on your iPad."],
+      ["Does it work on an iPad without cellular?", "Yes. Any Wi-Fi connection is enough. The fax goes out over our fax line, not your iPad."],
+      deliveredFaq,
+      failedFaq,
+    ],
+    linkText: "Fax from an iPad",
+  },
+  {
+    slug: "fax-an-email-attachment",
+    metaTitle: `How to fax an email attachment from Gmail or Outlook | ${APP_NAME}`,
+    description: `Got a PDF by email that needs to be faxed? Save the attachment, upload it here, enter the fax number, and pay ${price} once. Works on a phone or computer.`,
+    eyebrow: "Fax an email attachment",
+    title: "Fax a document you got by email",
+    answer: [
+      "How do I fax an email attachment?",
+      "Save the attachment to your phone or computer, then upload it to a fax website and enter the fax number. You don't need to print it, and you don't need a fax machine.",
+    ],
+    intro: `This site doesn't send faxes from your inbox. Save the attachment first, then add it here and send it for ${price}.`,
+    steps: [
+      "Open the email and save or download the attachment (PDF, JPG or PNG).",
+      "On this page, tap or click Choose files and pick the saved file.",
+      "Enter the fax number, and add a free cover page if you want one.",
+      `Pay ${price} once, then download the delivery confirmation.`,
+    ],
+    sections: [
+      {
+        heading: "Saving an attachment",
+        body: [
+          "Gmail on a computer: point at the attachment and click the download arrow.",
+          "Gmail on a phone: open the attachment, then use the download or share button to save it to your files.",
+          "Outlook on a computer: click the arrow next to the attachment and choose Download.",
+          "Apple Mail on iPhone or iPad: touch and hold the attachment, then choose Save to Files.",
+        ],
+      },
+      {
+        heading: "If the attachment is a Word file",
+        body: [
+          "Open it in Word or Google Docs and save or download it as a PDF, then upload the PDF. The send form takes PDF, JPG and PNG files.",
+        ],
+      },
+      {
+        heading: "If you need to sign it first",
+        body: [
+          "Sign it on screen with your PDF app's signature tool, or print it, sign it and photograph each page with your phone.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Can I forward an email to a fax number?", "Not with this site. It doesn't offer email-to-fax. Save the attachment and upload it here instead."],
+      ["Can I fax several attachments together?", "Yes. Choose all the files at once. They're sent as one fax, in the order shown, and you can see the order before you pay."],
+      deliveredFaq,
+      failedFaq,
+    ],
+    linkText: "Fax an email attachment",
+  },
+  {
     slug: "fax-from-computer",
     metaTitle: `How to fax from a computer or laptop (Mac or Windows) | ${APP_NAME}`,
     description: `Send a fax from a Mac, Windows PC or laptop in your browser. Drag in a PDF, enter the fax number, and pay ${price} once. No software, no fax line, no subscription.`,
@@ -529,18 +619,19 @@ export const GUIDES: Guide[] = [
   },
   {
     // Fax numbers and wording come from irs.gov: Instructions for Form 2848 (rev. 09/2021),
+    // Instructions for Form 8821 (rev. 09/2021, page reviewed 2026-04-30; read 2026-12-15),
     // Instructions for Form SS-4 (rev. 12/2025) and the "Get an employer identification number"
     // page, all read on 2026-12-02. The IRS says the numbers may change without notice, so
     // recheck them before relying on this page, and update the month in the headings.
     slug: "fax-to-irs",
     answerFirst: true,
-    metaTitle: `How to fax the IRS: fax numbers for Form 2848 and Form SS-4 | ${APP_NAME}`,
-    description: `The IRS takes Form 2848 (power of attorney) and Form SS-4 (EIN application) by fax. See the official fax numbers and send yours from a phone or computer for ${price}.`,
+    metaTitle: `IRS fax numbers for Form 2848, Form 8821 and Form SS-4 | ${APP_NAME}`,
+    description: `The IRS takes Form 2848 (power of attorney), Form 8821 (tax information authorization) and Form SS-4 (EIN application) by fax. See the official fax numbers and send yours from a phone or computer for ${price}.`,
     eyebrow: "Fax to the IRS",
     title: "How to fax a form to the IRS",
     answer: [
       "Can you fax documents to the IRS?",
-      "Yes, for some forms. The IRS publishes fax numbers for Form 2848 (power of attorney) and Form SS-4 (applying for an EIN). If an IRS letter or an IRS employee gave you a fax number, use that one. The IRS's filing pages for tax returns list mailing addresses and e-filing, not fax numbers.",
+      "Yes, for some forms. The IRS publishes fax numbers for Form 2848 (power of attorney), Form 8821 (tax information authorization) and Form SS-4 (applying for an EIN). If an IRS letter or an IRS employee gave you a fax number, use that one. The IRS's filing pages for tax returns list mailing addresses and e-filing, not fax numbers.",
     ],
     intro: `Find the right number below, check it against the form's instructions on IRS.gov, then send your signed form for ${price} and keep the delivery confirmation.`,
     steps: [
@@ -561,6 +652,17 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
+        heading: "Form 8821, tax information authorization (checked December 2026)",
+        body: [
+          "Form 8821 goes to the same fax numbers as Form 2848, chosen by where you live.",
+          "Fax 855-214-7519 if you live in Alabama, Arkansas, Connecticut, Delaware, the District of Columbia, Florida, Georgia, Illinois, Indiana, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Mississippi, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee, Vermont, Virginia or West Virginia.",
+          "Fax 855-214-7522 if you live in Alaska, Arizona, California, Colorado, Hawaii, Idaho, Iowa, Kansas, Minnesota, Missouri, Montana, Nebraska, Nevada, New Mexico, North Dakota, Oklahoma, Oregon, South Dakota, Texas, Utah, Washington, Wisconsin or Wyoming.",
+          "Fax 855-772-3156 if you live in Puerto Rico, Guam, the US Virgin Islands, American Samoa or the Northern Mariana Islands, have an APO or FPO address, or live outside the United States. For faxes sent from outside the US, the IRS also lists 304-707-9785.",
+          "A faxed Form 8821 needs a handwritten signature. The instructions say a form signed electronically, or with a typed or digital signature, can only be submitted online at IRS.gov/Submit8821.",
+          "If you check the box on line 4, the instructions say to send it to the IRS office handling that matter instead.",
+        ],
+      },
+      {
         heading: "Form SS-4, applying for an EIN (checked December 2026)",
         body: [
           "Fax 855-641-6935 if your principal place of business is in one of the 50 states or the District of Columbia.",
@@ -571,7 +673,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Before you send",
         body: [
-          "The IRS says these numbers may change without notice. Check the current instructions at IRS.gov/Form2848 or IRS.gov/FormSS4 first.",
+          "The IRS says these numbers may change without notice. Check the current instructions at IRS.gov/Form2848, IRS.gov/Form8821 or IRS.gov/FormSS4 first.",
           "Sign the form before you send it.",
           "Check the fax number digit by digit. A delivered fax can't be refunded, and a wrong digit sends your tax details to someone else.",
         ],
