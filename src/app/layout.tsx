@@ -8,6 +8,7 @@ import "./globals.css";
 import { APP_NAME, PRICE_TIERS, SITE_URL, SUPPORT_EMAIL, formatPrice } from "@/lib/config";
 import { GUIDES } from "@/lib/guides";
 import VisitCounter from "@/components/VisitCounter";
+import SourceTracker from "@/components/SourceTracker";
 
 // Each public page sets its own canonical address (relative to metadataBase), so copies
 // such as ?ref=gads links count as the same page in Google.
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="min-h-screen">
+        <SourceTracker />
         <header className="border-b border-line bg-paper-50/80 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
             <Wordmark />

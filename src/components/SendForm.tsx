@@ -6,6 +6,7 @@ import WebcamCapture from "@/components/WebcamCapture";
 import { MAX_DOC_PAGES, MAX_LETTER_CHARS, MAX_UPLOAD_BYTES } from "@/lib/config";
 import { takeHandedOffFile } from "@/lib/handoff";
 import { shrinkForFax } from "@/lib/photoToJpeg";
+import { visitSource } from "@/lib/visitSource";
 
 // thumb: a preview of a photo, so people can check it before sending (PDFs have none).
 type Picked = { id: string; file: File; thumb?: string };
@@ -159,8 +160,8 @@ export default function SendForm() {
     if (typed.trim()) form.append("typed", typed);
     form.append("to", to);
     form.append("email", email);
-    // Ads link with ?ref=gads; saved with the fax so the stats page can count ad sales.
-    const ref = new URLSearchParams(window.location.search).get("ref");
+    // Where this visit came from (e.g. "gads"), saved with the fax so stats can count sales by source.
+    const ref = visitSource();
     if (ref) form.append("ref", ref);
     if (cover) {
       form.append("cover", "1");
