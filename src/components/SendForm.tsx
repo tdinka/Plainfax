@@ -128,6 +128,10 @@ export default function SendForm() {
   const digits = to.replace(/\D/g, "");
   const total = files.reduce((n, f) => n + f.file.size, 0);
   const tooBig = total > MAX_UPLOAD_BYTES;
+  // Until there's something to fax, adding it is the main action: "Choose files" gets the
+  // send-button look and the send button steps back. Most form errors were people pressing
+  // send before adding anything.
+  const hasDoc = files.length > 0 || preparing > 0 || typed.trim().length > 0;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -213,9 +217,13 @@ export default function SendForm() {
           <p className="hidden text-sm text-ink-soft sm:block">Drop a PDF or photos here, or</p>
           <p className="text-sm font-medium sm:hidden">Add your document</p>
           <div className="mx-auto mt-3 flex max-w-[240px] flex-col gap-2">
-            <button type="button" className="btn-quiet !justify-start !gap-3" onClick={() => fileInput.current?.click()}>
+            <button
+              type="button"
+              className={hasDoc ? "btn-quiet !justify-start !gap-3" : "btn-send !justify-start !gap-3 !px-4 !py-2.5 !text-sm [&_svg]:!text-white"}
+              onClick={() => fileInput.current?.click()}
+            >
               <Icon name="file" />
-              Choose files
+              {files.length ? "Add more files" : "Choose files"}
             </button>
             {/* One photo per page, so after the first it asks for the next one. Phones and tablets
                 open their own camera; computers use the webcam panel below. */}
@@ -460,8 +468,8 @@ export default function SendForm() {
         </p>
       )}
 
-      <button type="submit" className="btn-send mt-5 w-full" disabled={busy || preparing > 0}>
-        {preparing > 0 ? "Getting your files ready…" : busy ? "Preparing your fax…" : "Review price and send"}
+      <button type="submit" className={`${hasDoc ? "btn-send" : "btn-quiet !py-3 text-ink-soft"} mt-5 w-full`} disabled={busy || preparing > 0}>
+        {preparing > 0 ? "Getting your files ready…" : busy ? "Preparing your fax…" : hasDoc ? "Review price and send" : "Add your document above to continue"}
       </button>
       <p className="mt-2 text-center text-xs text-ink-faint">You'll see the exact page count and price before paying.</p>
       <p className="mt-1 text-center text-xs text-ink-faint">
