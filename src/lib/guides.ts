@@ -666,7 +666,7 @@ export const GUIDES: Guide[] = [
         heading: "Form SS-4, applying for an EIN (checked December 2026)",
         body: [
           "Fax 855-641-6935 if your principal place of business is in one of the 50 states or the District of Columbia.",
-          "Fax 855-215-1627 from within the US if you have no legal residence or principal place of business in any state.",
+          "Fax 855-215-1627 from within the US if you have no legal residence or principal place of business in any state. From outside the US, the IRS lists 304-707-9471 instead.",
           "The IRS faxes the EIN back in about 4 business days, to the fax number you write on the form. This site only sends faxes, so you need a number that can receive the reply. If you don't have one, look at the online EIN application on IRS.gov.",
         ],
       },
