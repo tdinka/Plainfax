@@ -816,6 +816,61 @@ export const GUIDES: Guide[] = [
     ],
     linkText: "Fax to the CRA",
   },
+  {
+    // Prices read on each service's own site on 2026-12-18. Recheck before changing any figure,
+    // and keep the page fair: say where another service is the better pick.
+    slug: "one-time-fax-services-compared",
+    answerFirst: true,
+    metaTitle: `One-time fax services compared: prices without a subscription (2026) | ${APP_NAME}`,
+    description: `What a single online fax costs at FaxZero, FaxItOnce, Shotfax, Onetime Fax and ${APP_NAME}, checked December 2026, and which one fits a short or a long document.`,
+    eyebrow: "Pay-per-fax prices",
+    title: "One-time fax services compared",
+    answer: [
+      "What's the cheapest way to send one fax online without a subscription?",
+      `For 3 pages or fewer, FaxZero's free fax costs nothing if you accept its branding on the cover page. For up to 10 pages, ${APP_NAME} is ${price}. For long documents, FaxItOnce ($2.75 for up to 45 pages) and Onetime Fax ($5 for up to 100) cost less.`,
+    ],
+    intro: `Every service below charges per fax, with nothing that renews. Prices were checked on each service's own site in December 2026.`,
+    steps: [
+      "Count your pages, including any cover page you need.",
+      "Pick the service whose price fits that page count.",
+      "Check the fax number digit by digit before you pay.",
+      "Keep the delivery confirmation.",
+    ],
+    sections: [
+      {
+        heading: "Prices checked December 18, 2026",
+        body: [
+          `${APP_NAME}: ${price} for up to 10 pages, $3.99 up to 25, $5.99 up to 50. No account. PDF or photos, or type it. US and Canada only. Free cover page. Automatic refund if it can't be delivered.`,
+          "FaxZero: free for up to 3 pages plus a cover page with FaxZero branding, up to 5 free faxes a day. $3.29 (PayPal) for up to 25 pages without its branding. US and Canada, with a separate international option.",
+          "FaxItOnce: $2.75 for up to 45 pages. PDF only, with a free account. No cover sheets. Charged only when the fax is delivered.",
+          "Shotfax: $2.99 for up to 20 pages. No account. Sends to the US, Canada and Europe. Refund if delivery fails.",
+          "Onetime Fax: $5 for up to 100 pages, then $0.05 a page. No account. Also sends internationally.",
+        ],
+      },
+      {
+        heading: "Which one to pick",
+        body: [
+          "A short form of 1 to 3 pages, and you don't mind an ad cover page: FaxZero's free fax.",
+          `4 to 10 pages, or you're sending photos from your phone: ${APP_NAME} at ${price}.`,
+          "11 to 45 pages as a single PDF: FaxItOnce at $2.75 is the lowest price we found.",
+          "More than 50 pages, or a number outside the US and Canada: Onetime Fax or Shotfax, since we don't send those.",
+        ],
+      },
+      {
+        heading: "What to compare besides the price",
+        body: [
+          "Whether you need an account, which file types you can send, whether a cover page is included, and what happens to your document and your money if the fax fails.",
+          "Prices change. Check the total on the payment page before you pay, on any service.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Is a free fax really free?", "FaxZero's free fax is, within its limits: up to 3 pages plus a cover page with its branding, and up to 5 a day. Many fax apps call a trial \"free\" and then start a weekly charge, so read the terms before entering a card."],
+      ["Do any of these start a subscription?", "None of the services on this page charge again after a fax. Several fax apps in the app stores do, often around $9.99 a week."],
+      failedFaq,
+    ],
+    linkText: "One-time fax services compared",
+  },
 ];
 
 export function getGuide(slug: string): Guide {
