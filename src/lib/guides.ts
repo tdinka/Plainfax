@@ -240,12 +240,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "fax-without-subscription",
-    metaTitle: `Send one fax without a subscription | ${APP_NAME}`,
-    description: `Need to send just one fax? Pay ${price} for that fax and nothing else. No account, no free trial that turns into a weekly charge, nothing to cancel.`,
+    metaTitle: `One-time fax online: send one fax, no subscription | ${APP_NAME}`,
+    description: `Need a one-time fax? Pay ${price} for that one fax and nothing else. No account, no free trial that turns into a weekly charge, nothing to cancel.`,
     eyebrow: "One fax, no subscription",
     title: "Send one fax without a subscription",
     answer: [
-      "Can you send just one fax without a subscription?",
+      "Can you send a one-time fax without a subscription?",
       "Yes. Pay-per-fax services charge once for a single fax, with no account or plan. Many fax apps instead start a free trial that turns into a weekly or monthly charge.",
     ],
     intro: `If you only fax now and then, a weekly or monthly plan is money wasted. Pay ${price} for this fax and that's it.`,
@@ -747,6 +747,74 @@ export const GUIDES: Guide[] = [
       failedFaq,
     ],
     linkText: "Fax to Social Security",
+  },
+  {
+    // Sources (read 2026-12-18 on canada.ca): "Where to mail your paper T1 return" (non-resident
+    // returns accepted by fax temporarily; numbers by country), "What to do if the CRA reviews your
+    // benefits" (fax to the number in the letter), and "Submitting documents online" for reviews
+    // (mail or fax for many receipts or unclear scans). Jonquiere's fax is left out: CRA pages disagree.
+    slug: "fax-to-cra",
+    answerFirst: true,
+    metaTitle: `How to fax documents to the CRA (Canada Revenue Agency) | ${APP_NAME}`,
+    description: `When the Canada Revenue Agency accepts a fax, which number to use, and how to send review documents or a non-resident return from your phone or computer for ${price}.`,
+    eyebrow: "Fax to the CRA",
+    title: "How to fax documents to the CRA",
+    answer: [
+      "Can you fax documents to the Canada Revenue Agency?",
+      "Sometimes. If a CRA letter asks for documents and gives a fax number, you can fax them to that number. The CRA is also temporarily accepting non-resident income tax returns by fax. Most other forms go online or by mail.",
+    ],
+    intro: `If your letter gives a fax number, upload or photograph your pages and send them for ${price}, with a delivery confirmation you can keep.`,
+    steps: [
+      "Find the fax number in your CRA letter, and the case or reference number in its upper right corner.",
+      "Write that reference number on your documents, or put it on the free cover page.",
+      "Upload a PDF or take a photo of each page, and enter the fax number.",
+      `Pay ${price} once and download the delivery confirmation.`,
+    ],
+    sections: [
+      {
+        heading: "Documents for a CRA review or benefits letter",
+        body: [
+          "When the CRA reviews your return or your benefits, its letter lists the documents it needs and how to send them. For benefit reviews, the CRA says you can send them by fax to the number given in the letter.",
+          "For tax return reviews, the CRA suggests uploading through My Account, but says to consider mail or fax when you have a lot of receipts or the scans aren't clear.",
+          "There's no single CRA fax number for reviews. Use the number printed in your letter.",
+        ],
+      },
+      {
+        heading: "Non-resident income tax returns (checked December 2026)",
+        body: [
+          "Because of international mail delays, the CRA says it is temporarily accepting non-resident income tax returns by fax. The number depends on where you live:",
+          "If you live in the USA, the United Kingdom, France, the Netherlands or Denmark: 204-984-5164 (Winnipeg Tax Centre).",
+          "If you live in any other country: 705-671-3994 or 1-855-276-1529 (Sudbury Tax Centre).",
+          "This is a temporary measure, so check the CRA page \"Where to mail your paper T1 return\" on canada.ca before sending. Residents of Canada must mail paper returns or file online.",
+        ],
+      },
+      {
+        heading: "What you can't fax",
+        body: [
+          "The CRA doesn't list a fax option for the disability tax credit form (T2201), Canada child benefit applications (RC66) or the GST/HST credit form (RC151). Send those online or by mail.",
+          "Representative authorizations (form AUT-01) can be faxed only for non-resident accounts. Everyone else mails the form or uses Represent a Client.",
+          "The Charities Directorate fax line closed on April 1, 2026.",
+        ],
+      },
+      {
+        heading: "Before you send",
+        body: [
+          "Check the fax number digit by digit against your letter. A delivered fax can't be refunded, and a wrong digit sends your tax details to someone else.",
+          "Keep the delivery confirmation. It shows the CRA's fax number, the page count and when your fax arrived.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Can I fax the CRA from outside Canada?", "Yes, as long as the fax number is a Canadian or US number. You send from your phone or computer, so where you are doesn't matter."],
+      ["Can I pay with a Canadian card?", "Yes. The price is in US dollars, and your card converts it to Canadian dollars."],
+      [
+        "What happens to my documents after they're sent?",
+        "They're deleted from our servers as soon as the fax is delivered or the attempt ends. The status page keeps only the fax number, page count and file names.",
+      ],
+      deliveredFaq,
+      failedFaq,
+    ],
+    linkText: "Fax to the CRA",
   },
 ];
 
