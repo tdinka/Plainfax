@@ -2,6 +2,7 @@
 // Also makes the delivery confirmation PDF people can download afterwards.
 import { PDFDocument, StandardFonts, degrees, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import type { FormErrorKind } from "@/lib/formErrors";
+import { isOfficeFile, officeToPdf } from "@/lib/officeToPdf";
 
 const LETTER: [number, number] = [612, 792]; // 8.5 x 11 in, in points
 const MARGIN = 36;
@@ -40,10 +41,11 @@ export function toFaxSafeText(input: string | undefined, max = 2000): string {
     .replace(/[^\n\x20-\x7E\u00A1-\u00FF]/gu, "?"); // one "?" per emoji or non-Latin letter
 }
 
-function kind(file: UploadedFile): "pdf" | "jpg" | "png" | "heic" | "other" {
+function kind(file: UploadedFile): "pdf" | "jpg" | "png" | "heic" | "office" | "other" {
   const n = file.name.toLowerCase();
   const t = file.type.toLowerCase();
   if (t === "application/pdf" || n.endsWith(".pdf")) return "pdf";
+  if (isOfficeFile(n, t)) return "office";
   if (t === "image/jpeg" || /\.jpe?g$/.test(n)) return "jpg";
   if (t === "image/png" || n.endsWith(".png")) return "png";
   if (t.includes("heic") || t.includes("heif") || /\.hei[cf]$/.test(n)) return "heic";
@@ -97,8 +99,21 @@ export function jpegRotation(bytes: Uint8Array): 0 | 90 | 180 | 270 {
 export async function buildDocument(files: UploadedFile[]): Promise<{ doc: PDFDocument; pageCount: number }> {
   const out = await PDFDocument.create();
 
-  for (const file of files) {
-    const k = kind(file);
+  for (const original of files) {
+    let file = original;
+    let k = kind(file);
+    if (k === "office") {
+      // Word, Pages, OpenDocument or RTF: turn it into a PDF first, then fax that.
+      const pdf = await officeToPdf(file.name, file.type, file.bytes);
+      if (!pdf) {
+        throw new UserFacingError(
+          `We couldn't open ${file.name}. Save it as a PDF and upload that instead: in Word or Pages, use File › Export or Save As › PDF.`,
+          "office_failed",
+        );
+      }
+      file = { name: file.name, type: "application/pdf", bytes: pdf };
+      k = "pdf";
+    }
     if (k === "heic") {
       throw new UserFacingError(
         `${file.name} is an iPhone HEIC photo. Choose it from your Photos library instead of Files (iPhone converts it to JPG), or save it as JPG first.`,
@@ -106,7 +121,7 @@ export async function buildDocument(files: UploadedFile[]): Promise<{ doc: PDFDo
       );
     }
     if (k === "other") {
-      throw new UserFacingError(`${file.name} isn't a PDF, JPG or PNG. Those are the formats we can fax.`, "wrong_type");
+      throw new UserFacingError(`${file.name} isn't a file type we can fax. Use a PDF, a photo (JPG or PNG), or a Word or Pages document.`, "wrong_type");
     }
     if (!looksLike(file.bytes, k)) {
       throw new UserFacingError(`${file.name} looks damaged or isn't really a ${k.toUpperCase()} file.`, "damaged");

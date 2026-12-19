@@ -23,7 +23,7 @@ export function GET() {
 Key facts:
 - Sending only. It does not receive faxes, give you a fax number, or offer email-to-fax.
 - Destinations: US and Canada fax numbers only. Up to ${MAX_DOC_PAGES} pages per fax. A cover page is free and not counted.
-- Upload a PDF, JPG or PNG, take photos of the pages with a phone or webcam, or type the fax on the page.
+- Upload a PDF, JPG, PNG, Word or Pages file, take photos of the pages with a phone or webcam, or type the fax on the page.
 - Pay by card through Stripe. A live status page shows progress, and a delivery confirmation PDF can be downloaded.
 - The uploaded document is deleted as soon as the fax is delivered or finally fails. Unpaid uploads are deleted within 24 hours.
 - Not marketed as HIPAA compliant.

@@ -38,7 +38,7 @@ function fileKind(f: File): string {
   if (f.type === "application/pdf" || n.endsWith(".pdf")) return "added_pdf";
   if (/hei[cf]/.test(f.type) || /\.hei[cf]$/.test(n)) return "added_heic";
   if (f.type.startsWith("image/")) return "added_image";
-  if (/\.(docx?|odt|rtf|pages)$/.test(n) || f.type.includes("word")) return "added_word";
+  if (/\.(docx?|odt|rtf|pages)$/.test(n) || f.type.includes("word") || f.type.includes("pages")) return "added_word";
   return "added_other";
 }
 const onPhone = () => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
@@ -70,7 +70,6 @@ export default function SendForm() {
   const queue = useRef<Promise<void>>(Promise.resolve());
   const [preparing, setPreparing] = useState(0); // photos still being shrunk
   const [leftOut, setLeftOut] = useState(0); // files over the limit that were not added
-  const [wordFiles, setWordFiles] = useState<string[]>([]); // Word files picked, which we can't fax as they are
   const typedInput = useRef<HTMLTextAreaElement>(null);
   const [typing, setTyping] = useState(false);
   const [typed, setTyped] = useState("");
@@ -106,15 +105,9 @@ export default function SendForm() {
 
   const add = (list: FileList | File[] | null) => {
     if (!list) return;
-    let chosen = Array.from(list);
+    const chosen = Array.from(list);
     if (!chosen.length) return;
     chosen.forEach((f) => step(fileKind(f)));
-    // Word files can be picked (so they aren't greyed out with no reason given), but they
-    // need to be saved as PDF first. Say so right here instead of after uploading.
-    const words = chosen.filter((f) => fileKind(f) === "added_word");
-    setWordFiles(words.map((f) => f.name));
-    chosen = chosen.filter((f) => fileKind(f) !== "added_word");
-    if (!chosen.length) return;
     const taken = chosen.slice(0, Math.max(0, MAX_DOC_PAGES - files.length - preparing));
     setLeftOut(chosen.length - taken.length);
     if (taken.length < chosen.length) report("too_many_files");
@@ -241,7 +234,7 @@ export default function SendForm() {
               {typing ? "First, type your fax or add a file." : "First, add your document, or type your fax here."}
             </p>
           )}
-          <p className="hidden text-sm text-ink-soft sm:block">Drop a PDF or photos here, or</p>
+          <p className="hidden text-sm text-ink-soft sm:block">Drop a PDF, photos or a Word file here, or</p>
           <p className="text-sm font-medium sm:hidden">Add your document</p>
           <div className="mx-auto mt-3 flex max-w-[240px] flex-col gap-2">
             <button
@@ -287,16 +280,13 @@ export default function SendForm() {
               </button>
             )}
           </div>
-          <p className="mt-3 text-xs text-ink-faint">PDF, JPG or PNG · up to 50 pages · 20 MB total</p>
-          <p className="mt-1 text-xs text-ink-faint">
-            Word or Google Doc? Save it as a PDF first: in Word, File › Save As › PDF; in Google Docs, File › Download › PDF.
-          </p>
+          <p className="mt-3 text-xs text-ink-faint">PDF, photos, Word or Pages · up to 50 pages · 20 MB total</p>
           <input
             ref={fileInput}
             id="files"
             type="file"
             multiple
-            accept="application/pdf,image/jpeg,image/png,image/heic,image/heif,.pdf,.jpg,.jpeg,.png,.heic,.heif,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.doc,.docx"
+            accept="application/pdf,image/jpeg,image/png,image/heic,image/heif,.pdf,.jpg,.jpeg,.png,.heic,.heif,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.doc,.docx,.odt,.rtf,.pages,application/vnd.oasis.opendocument.text,application/rtf,application/vnd.apple.pages"
             className="hidden"
             onChange={(e) => {
               add(e.target.files);
@@ -320,13 +310,6 @@ export default function SendForm() {
         {preparing > 0 && (
           <p role="status" className="mt-2 text-sm text-ink-soft">
             Getting your files ready… {preparing} to go
-          </p>
-        )}
-        {wordFiles.length > 0 && (
-          <p role="alert" className="mt-2 rounded-lg bg-alert-50 px-3 py-2 text-sm text-alert">
-            {wordFiles.join(", ")} {wordFiles.length === 1 ? "is a Word file" : "are Word files"}, and a fax needs a PDF. Open it
-            in Word, Pages or Google Docs and save or download it as a PDF, then choose that. Or use &ldquo;Type it
-            instead&rdquo; for a short letter.
           </p>
         )}
         {leftOut > 0 && (

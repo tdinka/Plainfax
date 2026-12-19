@@ -232,7 +232,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     faqs: [
-      ["Can I fax a Word or Google Docs file?", "Save it as a PDF first. In Word, Google Docs or Pages, use Download or Export and pick PDF."],
+      ["Can I fax a Word or Google Docs file?", "Yes for Word and Pages files: upload them as they are and they're turned into PDF pages for the fax. For a Google Doc, use File › Download › PDF (or Word) first, then upload that."],
       deliveredFaq,
       failedFaq,
     ],
@@ -331,7 +331,7 @@ export const GUIDES: Guide[] = [
     ],
     intro: `This site doesn't send faxes from your inbox. Save the attachment first, then add it here and send it for ${price}.`,
     steps: [
-      "Open the email and save or download the attachment (PDF, JPG or PNG).",
+      "Open the email and save or download the attachment (a PDF, photo, Word or Pages file).",
       "On this page, tap or click Choose files and pick the saved file.",
       "Enter the fax number, and add a free cover page if you want one.",
       `Pay ${price} once, then download the delivery confirmation.`,
@@ -349,7 +349,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "If the attachment is a Word file",
         body: [
-          "Open it in Word or Google Docs and save or download it as a PDF, then upload the PDF. The send form takes PDF, JPG and PNG files.",
+          "Upload it as it is. Word (.doc, .docx) and Pages files are turned into PDF pages for the fax, and you see the page count and price before paying.",
         ],
       },
       {
