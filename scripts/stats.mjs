@@ -40,6 +40,22 @@ const FORM_ERROR_KINDS = {
   network: "Upload didn't reach us",
 };
 
+// Steps on the way to adding a document (same table, kinds start with "step:").
+// Same labels as STEP_KINDS in src/lib/formErrors.ts. Counted once per page load.
+const STEP_KINDS = {
+  "step:picker": "Opened Choose files",
+  "step:camera": "Opened Take a photo",
+  "step:typing": "Opened Type it instead",
+  "step:added_pdf": "Added a PDF",
+  "step:added_image": "Added a JPG or PNG",
+  "step:added_heic": "Added an iPhone HEIC photo",
+  "step:added_word": "Added a Word file",
+  "step:added_other": "Added another kind of file",
+  "step:no_file_phone": "No document added (phone)",
+  "step:no_file_computer": "No document added (computer)",
+};
+const notStep = { NOT: { kind: { startsWith: "step:" } } };
+
 // ---- Which database ----
 
 /** The two DATABASE_URL lines in .env: the practice one, and the commented-out live one. */
@@ -164,7 +180,7 @@ async function periodStats(since) {
   const from = since && since > STATS_START ? since : STATS_START;
   const [visits, formErrors, uploads, paid, paidFromAds, delivered, failed, refunded, paidSum, refundedSum] = await Promise.all([
     visitsBetween(from, new Date()),
-    prisma.formError.count({ where: { createdAt: { gte: from } } }).catch(() => null),
+    prisma.formError.count({ where: { createdAt: { gte: from }, ...notStep } }).catch(() => null),
     prisma.fax.count({ where: base }),
     prisma.fax.count({ where: { AND: [base, { paidAt: { not: null } }] } }),
     prisma.fax.count({ where: { AND: [base, fromAds, { paidAt: { not: null } }] } }),
@@ -232,9 +248,15 @@ async function main() {
   console.log(table(["", "Last 7 days", "Last 30 days", "Since Oct 28"], rows.map(([label, value]) => [label, ...periods.map((p) => String(value(p)))])));
   if (!all.visits) console.log("\nVisits are not available (Cloudflare settings missing or the request failed).");
 
+  const errorsOnly = errorKinds?.filter((e) => !e.kind.startsWith("step:"));
+  const steps = errorKinds?.filter((e) => e.kind.startsWith("step:")) ?? [];
   console.log("\n## Form errors by kind");
-  if (!errorKinds?.length) console.log(errorKinds ? "No form errors since Oct 28." : "Not counted (the FormError table isn't in the database).");
-  else console.log(table(["Kind", "Times"], errorKinds.map((e) => [FORM_ERROR_KINDS[e.kind] ?? e.kind, String(e._count._all)])));
+  if (!errorsOnly?.length) console.log(errorKinds ? "No form errors since Oct 28." : "Not counted (the FormError table isn't in the database).");
+  else console.log(table(["Kind", "Times"], errorsOnly.map((e) => [FORM_ERROR_KINDS[e.kind] ?? e.kind, String(e._count._all)])));
+
+  console.log("\n## Steps to add a document (counted since Dec 19, 2026; once per page load)");
+  if (!steps.length) console.log("None counted yet.");
+  else console.log(table(["Step", "Times"], steps.map((e) => [STEP_KINDS[e.kind] ?? e.kind, String(e._count._all)])));
 
   console.log("\n## Recent faxes");
   if (!recent.length) console.log("No faxes yet.");

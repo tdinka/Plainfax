@@ -29,8 +29,26 @@ export type FormErrorKind = keyof typeof FORM_ERROR_KINDS;
 // Errors only the browser sees (the form stops before uploading), reported via /api/form-errors.
 export const BROWSER_ERROR_KINDS: FormErrorKind[] = ["no_file", "number_incomplete", "too_many_files", "too_big", "network"];
 
+// Steps on the way to adding a document, counted in the same table so no schema change is
+// needed. They all start with "step:" and the stats script keeps them out of the error
+// counts. Kind only: never file names, contents, numbers or emails.
+export const STEP_KINDS = {
+  "step:picker": "Opened Choose files",
+  "step:camera": "Opened Take a photo",
+  "step:typing": "Opened Type it instead",
+  "step:added_pdf": "Added a PDF",
+  "step:added_image": "Added a JPG or PNG",
+  "step:added_heic": "Added an iPhone HEIC photo",
+  "step:added_word": "Added a Word file",
+  "step:added_other": "Added another kind of file",
+  "step:no_file_phone": "No document added (phone)",
+  "step:no_file_computer": "No document added (computer)",
+} as const;
+
+export type StepKind = keyof typeof STEP_KINDS;
+
 // Never throws: counting an error must not get in the way of the visitor.
-export async function recordFormError(kind: FormErrorKind): Promise<void> {
+export async function recordFormError(kind: FormErrorKind | StepKind): Promise<void> {
   try {
     await prisma.formError.create({ data: { kind } });
   } catch (err) {

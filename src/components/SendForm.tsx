@@ -25,6 +25,24 @@ function report(kind: "no_file" | "number_incomplete" | "too_many_files" | "too_
   fetch("/api/form-errors", { method: "POST", body: JSON.stringify({ kind }), keepalive: true }).catch(() => {});
 }
 
+// Counts a step on the way to adding a document (kind only), to see where visitors stop.
+// Each kind is counted at most once per page load, so repeat clicks don't inflate it.
+const stepsSent = new Set<string>();
+function step(kind: string) {
+  if (stepsSent.has(kind)) return;
+  stepsSent.add(kind);
+  fetch("/api/form-errors", { method: "POST", body: JSON.stringify({ kind: `step:${kind}` }), keepalive: true }).catch(() => {});
+}
+function fileKind(f: File): string {
+  const n = f.name.toLowerCase();
+  if (f.type === "application/pdf" || n.endsWith(".pdf")) return "added_pdf";
+  if (/hei[cf]/.test(f.type) || /\.hei[cf]$/.test(n)) return "added_heic";
+  if (f.type.startsWith("image/")) return "added_image";
+  if (/\.(docx?|odt|rtf|pages)$/.test(n) || f.type.includes("word")) return "added_word";
+  return "added_other";
+}
+const onPhone = () => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+
 function size(bytes: number): string {
   return bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
@@ -89,6 +107,7 @@ export default function SendForm() {
     if (!list) return;
     const chosen = Array.from(list);
     if (!chosen.length) return;
+    chosen.forEach((f) => step(fileKind(f)));
     const taken = chosen.slice(0, Math.max(0, MAX_DOC_PAGES - files.length - preparing));
     setLeftOut(chosen.length - taken.length);
     if (taken.length < chosen.length) report("too_many_files");
@@ -147,6 +166,7 @@ export default function SendForm() {
       // document box with a reminder. It doesn't open the file chooser by itself,
       // because that would cover the "Type it instead" choice.
       report("no_file");
+      step(onPhone() ? "no_file_phone" : "no_file_computer");
       setError(null);
       setNeedDoc(true);
       dropZone.current?.scrollIntoView({ block: "center" });
@@ -220,7 +240,10 @@ export default function SendForm() {
             <button
               type="button"
               className={hasDoc ? "btn-quiet !justify-start !gap-3" : "btn-send !justify-start !gap-3 !px-4 !py-2.5 !text-sm [&_svg]:!text-white"}
-              onClick={() => fileInput.current?.click()}
+              onClick={() => {
+                step("picker");
+                fileInput.current?.click();
+              }}
             >
               <Icon name="file" />
               {files.length ? "Add more files" : "Choose files"}
@@ -232,6 +255,7 @@ export default function SendForm() {
                 type="button"
                 className="btn-quiet !justify-start !gap-3"
                 onClick={() => {
+                  step("camera");
                   if (window.matchMedia("(pointer: coarse)").matches) return cameraInput.current?.click();
                   setWebcam(true);
                   setNeedDoc(false);
@@ -246,6 +270,7 @@ export default function SendForm() {
                 type="button"
                 className="btn-quiet !justify-start !gap-3"
                 onClick={() => {
+                  step("typing");
                   setTyping(true);
                   setNeedDoc(false);
                 }}
@@ -256,6 +281,9 @@ export default function SendForm() {
             )}
           </div>
           <p className="mt-3 text-xs text-ink-faint">PDF, JPG or PNG · up to 50 pages · 20 MB total</p>
+          <p className="mt-1 text-xs text-ink-faint">
+            Word or Google Doc? Save it as a PDF first: in Word, File › Save As › PDF; in Google Docs, File › Download › PDF.
+          </p>
           <input
             ref={fileInput}
             id="files"
