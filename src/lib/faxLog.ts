@@ -2,7 +2,7 @@
 // pen. It runs in the visitor's browser: nothing they type is sent to the server. No name
 // or logo of ours goes on the sheet; the only heading is the one the visitor types.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { toFaxSafeText } from "@/lib/pdf";
+import { toFaxSafeText } from "@/lib/faxText";
 
 export type FaxLogKind = "sent" | "received" | "both";
 

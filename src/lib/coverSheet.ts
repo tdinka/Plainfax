@@ -2,7 +2,7 @@
 // style as the cover page the app adds to a fax. It runs in the visitor's browser:
 // nothing they type is sent to the server. No name or logo goes on the sheet.
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
-import { toFaxSafeText } from "@/lib/pdf";
+import { toFaxSafeText } from "@/lib/faxText";
 
 export type CoverSheetFields = {
   toName: string;
