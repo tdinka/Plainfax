@@ -11,6 +11,7 @@ const TOOLS: [string, string, string][] = [
   ["fax-number-checker", "Fax number checker", "check that a US or Canada fax number is written correctly, how to dial it, and whether it's toll-free"],
   ["fax-log", "Printable fax log", "a printable PDF log sheet for faxes sent, received, or both"],
   ["fax-cost-calculator", "Fax cost calculator", "compare what a fax costs at UPS, FedEx, Staples, a library and online"],
+  ["fax-confidentiality-notice", "Fax confidentiality notice", "general wording to copy onto a fax cover sheet, asking anyone who gets the fax by mistake to tell the sender and destroy it"],
   ["fax-us-link", "Fax-us link", "for offices: a link and QR code that opens the send form with the office's fax number filled in"],
 ];
 

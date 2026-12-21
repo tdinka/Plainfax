@@ -13,3 +13,18 @@ export function takeHandedOffFile(): File | null {
   pending = null;
   return file;
 }
+
+// The same idea for a piece of text: /fax-confidentiality-notice passes its wording to
+// the message box on /fax-cover-sheet. Held in the browser's memory only.
+let pendingNote: string | null = null;
+
+export function handOffNote(text: string) {
+  pendingNote = text;
+}
+
+/** Returns the waiting text once, then forgets it. */
+export function takeHandedOffNote(): string | null {
+  const text = pendingNote;
+  pendingNote = null;
+  return text;
+}

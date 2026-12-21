@@ -2,9 +2,10 @@
 // The form on /fax-cover-sheet. The PDF is made in the browser (the PDF code is only
 // loaded when a button is pressed), so nothing typed here reaches the server.
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CoverSheetFields } from "@/lib/coverSheet";
 import { PRICE_TIERS, formatPrice } from "@/lib/config";
+import { takeHandedOffNote } from "@/lib/handoff";
 
 const today = () => new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
@@ -26,6 +27,12 @@ export default function CoverSheetMaker() {
   const [error, setError] = useState("");
 
   const set = (key: keyof CoverSheetFields, value: string) => setFields((f) => ({ ...f, [key]: value }));
+
+  // A notice written on /fax-confidentiality-notice arrives here, already in the message box.
+  useEffect(() => {
+    const note = takeHandedOffNote();
+    if (note) setFields((f) => (f.message ? f : { ...f, message: note }));
+  }, []);
 
   async function download(blank: boolean) {
     setBusy(true);

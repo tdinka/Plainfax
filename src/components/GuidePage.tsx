@@ -136,6 +136,11 @@ export default function GuidePage({ slug }: { slug: string }) {
               </Link>
             </li>
             <li>
+              <Link href="/fax-confidentiality-notice" className="text-ink-soft underline hover:text-ink">
+                Fax confidentiality notice
+              </Link>
+            </li>
+            <li>
               <Link href="/#pricing" className="text-ink-soft underline hover:text-ink">
                 Pricing
               </Link>
