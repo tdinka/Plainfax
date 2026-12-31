@@ -817,6 +817,198 @@ export const GUIDES: Guide[] = [
     linkText: "Fax to the CRA",
   },
   {
+    // January pages (added 2026-12-31): businesses collect W-9s for the 1099s due January 31.
+    // "Give form to the requester. Do not send to the IRS." is printed on Form W-9 itself.
+    slug: "fax-a-w9",
+    answerFirst: true,
+    metaTitle: `How to fax a W-9 form, and who to send it to | ${APP_NAME}`,
+    description: `Asked to fax a W-9? It goes to the business that asked for it, not the IRS. Fill it in, sign it, and fax it from your phone or computer for ${price}.`,
+    eyebrow: "Fax a W-9",
+    title: "How to fax a W-9 form",
+    answer: [
+      "Where do I fax a W-9?",
+      "To the business or person who asked you for it, at the fax number they gave you. A W-9 never goes to the IRS: the form itself says to give it to the requester and not to send it to the IRS.",
+    ],
+    intro: `January is W-9 season. Businesses that paid you last year need your details for the 1099s they send by January 31. Fill in the form, sign it, and fax it for ${price}.`,
+    steps: [
+      "Use the copy the requester sent you, or download the current Form W-9 from IRS.gov/FormW9.",
+      "Fill in your name, tax classification, address and Social Security number or EIN, then sign and date it.",
+      "Upload it as a PDF or take a photo, and enter the requester's fax number.",
+      `Pay ${price} once and keep the delivery confirmation.`,
+    ],
+    sections: [
+      {
+        heading: "Who asks for a W-9, and why",
+        body: [
+          "Anyone who has to report payments to you to the IRS: a client you freelanced for, a company that paid you rent or a prize, or a bank opening an account.",
+          "They use your W-9 to fill in your 1099. Forms 1099-NEC are due to you and the IRS by January 31, so requests pile up in the first weeks of January.",
+          "If you don't send one, the payer may have to hold back 24% of future payments as backup withholding.",
+        ],
+      },
+      {
+        heading: "Before you send",
+        body: [
+          "A W-9 carries your Social Security number or EIN. Check the fax number digit by digit: a wrong digit sends it to a stranger, and a delivered fax can't be refunded.",
+          "If you weren't expecting the request, call the business on a number you already know, not one from the email. Fake W-9 requests are a known way to steal Social Security numbers.",
+          "Sign and date the certification in Part II. Most requesters won't accept an unsigned form.",
+        ],
+      },
+      {
+        heading: "After it's sent",
+        body: [
+          "Your W-9 is deleted from our servers as soon as the fax is delivered or the attempt ends.",
+          "The delivery confirmation shows the fax number, page count and the time it arrived, which helps if the business later says it never got it.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Do I send my W-9 to the IRS?", "No. Form W-9 says to give it to the requester and not to send it to the IRS."],
+      [
+        "Can I photograph a printed W-9 instead of scanning it?",
+        "Yes. Lay it flat in good light and take the photo from straight above. The free Photo to scan tool on this site can clean the photo up into black and white first.",
+      ],
+      [
+        "Is faxing a W-9 safe?",
+        "Many businesses ask for a fax because the form then doesn't sit in an email inbox. The main risks are a wrong number and a fake request, so check both before you send.",
+      ],
+      deliveredFaq,
+      failedFaq,
+    ],
+    linkText: "Fax a W-9",
+  },
+  {
+    // Unemployment is run by each state, so this page sends people to the number on their own notice
+    // and never lists state fax numbers.
+    slug: "fax-to-unemployment",
+    answerFirst: true,
+    metaTitle: `How to fax documents to your state unemployment office | ${APP_NAME}`,
+    description: `Your state unemployment agency may ask for ID, pay stubs or a separation letter. Find the fax number on your notice and send the pages from your phone for ${price}.`,
+    eyebrow: "Fax to unemployment",
+    title: "How to fax documents for an unemployment claim",
+    answer: [
+      "Can I fax documents to the unemployment office?",
+      "Often, yes. Each state runs its own unemployment program, and many accept requested documents by fax as well as by upload or mail. Use the fax number printed on the notice that asked for the documents.",
+    ],
+    intro: `If your state's notice gives a fax number, photograph or upload the pages and send them for ${price}, with a delivery confirmation that shows when they arrived.`,
+    steps: [
+      "Find the fax number and your claim number on the notice from your state agency.",
+      "Write your name and claim number on each page, or put them on the free cover page.",
+      "Upload a PDF or take a photo of each page, and enter the fax number.",
+      `Pay ${price} once and keep the delivery confirmation.`,
+    ],
+    sections: [
+      {
+        heading: "What states usually ask for",
+        body: [
+          "Proof of identity, such as a driver's license or passport.",
+          "Proof of earnings, such as pay stubs, a W-2 or a 1099, when the state's wage records are missing some of your work.",
+          "A separation notice or letter from your employer, when the reason you left your job is in question.",
+        ],
+      },
+      {
+        heading: "Deadlines",
+        body: [
+          "Notices usually give a date by which the documents must arrive. If they're late, your claim can be delayed or denied.",
+          "A fax arrives in minutes, and the delivery confirmation records the time, which helps if the agency says it never got your pages.",
+        ],
+      },
+      {
+        heading: "Finding the right number",
+        body: [
+          "Use the fax number on your own notice. States often use different numbers for identity checks, wage questions and appeals.",
+          "If your notice has no fax number, look in your online claim account or on your state unemployment agency's website. Some states only take uploads or mail. The US Department of Labor's CareerOneStop site links to every state's agency.",
+        ],
+      },
+      {
+        heading: "Before you send",
+        body: [
+          "Make sure every page is readable, especially ID cards. Faxes print in black and white, so photograph IDs on a plain light background in good light.",
+          "Check the fax number digit by digit. A delivered fax can't be refunded, and a wrong digit sends your details to someone else.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Is there one national unemployment fax number?", "No. Unemployment is run by each state, and each agency has its own numbers. Use the one on your notice."],
+      [
+        "Can I fax a photo of my driver's license?",
+        "Yes. Photograph the front, and the back if asked, as separate pages, in good light so the details stay readable in black and white.",
+      ],
+      [
+        "What happens to my documents after they're sent?",
+        "They're deleted from our servers as soon as the fax is delivered or the attempt ends. The status page keeps only the fax number, page count and file names.",
+      ],
+      deliveredFaq,
+      failedFaq,
+    ],
+    linkText: "Fax to unemployment",
+  },
+  {
+    // Claim deadlines (run-out and grace periods) are set by each employer's plan, so the page
+    // gives no dates. Keep it free of HIPAA or privacy-law claims.
+    slug: "fax-fsa-claim",
+    answerFirst: true,
+    metaTitle: `How to fax an FSA claim form and receipts | ${APP_NAME}`,
+    description: `Fax an FSA claim form and itemized receipts to your plan administrator from your phone for ${price}. Handy when last year's claim deadline is coming up.`,
+    eyebrow: "Fax an FSA claim",
+    title: "How to fax an FSA claim and receipts",
+    answer: [
+      "Can I fax an FSA claim?",
+      "Many FSA administrators accept claims by fax, as well as through their app, website or mail. The fax number is printed on the claim form or listed on the administrator's website. Send the signed claim form first, then the receipts.",
+    ],
+    intro: `In January many people are sending in last year's receipts before their plan's deadline. Photograph the claim form and receipts and fax them for ${price}, up to ${PRICE_TIERS[0].upTo} pages.`,
+    steps: [
+      "Download your plan's claim form from the administrator's website, fill it in and sign it.",
+      "Gather an itemized receipt or an Explanation of Benefits for each expense.",
+      "Take a photo of each page, claim form first, and enter the administrator's fax number.",
+      `Pay ${price} once and keep the delivery confirmation.`,
+    ],
+    sections: [
+      {
+        heading: "What counts as a receipt",
+        body: [
+          "Administrators need to see who provided the service, the date, what it was and the amount. An itemized receipt or an insurance Explanation of Benefits (EOB) shows all four.",
+          "A card slip or bank statement usually isn't enough on its own, because it doesn't show what was bought.",
+        ],
+      },
+      {
+        heading: "Claiming last year's expenses",
+        body: [
+          "Many plans give you time into the new year to claim last year's expenses, often called a run-out period. The dates are set by your employer's plan, so check your plan documents or the administrator's website.",
+          "A fax arrives in minutes, and the delivery confirmation records the time, which helps if a claim sent near the deadline is questioned.",
+        ],
+      },
+      {
+        heading: "Making small receipts readable",
+        body: [
+          "Small, faded receipts are hard to read once faxed. Photograph them flat, close up and in good light.",
+          "Several small receipts can share one page: lay them side by side and take one photo.",
+          "Faint receipts often come out clearer after the free Photo to scan tool on this site, which turns the page into crisp black and white.",
+        ],
+      },
+      {
+        heading: "Before you send",
+        body: ["Check the fax number digit by digit. A delivered fax can't be refunded, and a wrong digit sends your receipts to someone else."],
+      },
+    ],
+    faqs: [
+      [
+        "Does this work for dependent care FSA or HRA claims?",
+        "Yes, if your administrator takes them by fax. They usually use a claim form like a health FSA's. HSAs are different: you normally pay or reimburse yourself from the account without filing a claim.",
+      ],
+      [
+        "How many receipts fit in one fax?",
+        `${price} covers up to ${PRICE_TIERS[0].upTo} pages, including the claim form. Longer faxes cost a little more; the prices are on the home page.`,
+      ],
+      [
+        "What happens to my receipts after they're sent?",
+        "They're deleted from our servers as soon as the fax is delivered or the attempt ends. The status page keeps only the fax number, page count and file names.",
+      ],
+      deliveredFaq,
+      failedFaq,
+    ],
+    linkText: "Fax an FSA claim",
+  },
+  {
     // Prices read on each service's own site on 2026-12-18. Recheck before changing any figure,
     // and keep the page fair: say where another service is the better pick.
     slug: "one-time-fax-services-compared",

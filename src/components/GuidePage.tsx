@@ -121,6 +121,11 @@ export default function GuidePage({ slug }: { slug: string }) {
               </Link>
             </li>
             <li>
+              <Link href="/photo-to-scan" className="text-ink-soft underline hover:text-ink">
+                Photo to scan
+              </Link>
+            </li>
+            <li>
               <Link href="/fax-number-checker" className="text-ink-soft underline hover:text-ink">
                 Fax number checker
               </Link>

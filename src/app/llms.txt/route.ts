@@ -8,6 +8,7 @@ export const dynamic = "force-static";
 const TOOLS: [string, string, string][] = [
   ["fax-cover-sheet", "Free fax cover sheet", "fill in and download a one-page PDF, or print a blank one"],
   ["photos-to-pdf", "Photos to PDF", "combine photos of pages into one PDF in the browser; photos are never uploaded"],
+  ["photo-to-scan", "Photo to scan", "turn a photo of a page into a clean black and white PDF in the browser; photos are never uploaded"],
   ["fax-number-checker", "Fax number checker", "check that a US or Canada fax number is written correctly, how to dial it, and whether it's toll-free"],
   ["fax-log", "Printable fax log", "a printable PDF log sheet for faxes sent, received, or both"],
   ["fax-cost-calculator", "Fax cost calculator", "compare what a fax costs at UPS, FedEx, Staples, a library and online"],

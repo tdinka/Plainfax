@@ -63,6 +63,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/photos-to-pdf" className="inline-flex min-h-11 items-center hover:text-ink">
               Photos to PDF
             </Link>
+            <Link href="/photo-to-scan" className="inline-flex min-h-11 items-center hover:text-ink">
+              Photo to scan
+            </Link>
             <Link href="/fax-number-checker" className="inline-flex min-h-11 items-center hover:text-ink">
               Fax number checker
             </Link>
