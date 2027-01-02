@@ -43,6 +43,39 @@ async function send(fax: Fax, kind: string, subject: string, lines: string[], at
   }
 }
 
+/**
+ * Tells the owner a fax needs a look, at the support address. Sent once per fax
+ * and problem. Goes without the document or the full fax number.
+ */
+export async function alertOwner(fax: Fax, problem: string, detail: string) {
+  if (await prisma.faxEvent.findFirst({ where: { faxId: fax.id, type: "alert", detail: problem } })) return;
+  const text = [
+    detail,
+    "",
+    `Fax: ${fax.id} (to a number ending ${fax.toNumber.slice(-4)}, ${formatPrice(fax.priceCents)})`,
+    `Status: ${fax.status}`,
+    `Stripe payment: ${fax.stripePaymentIntent ?? "none"}`,
+    `Fax line id: ${fax.providerFaxId ?? "none"}`,
+  ].join("\n");
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM;
+  console.error(`[needs attention] ${problem}\n${text}`);
+  try {
+    if (key && from) {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from, to: [SUPPORT_EMAIL], subject: `${APP_NAME} needs attention: ${problem}`, text }),
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (!res.ok) throw new Error(`Resend refused the alert (HTTP ${res.status})`);
+    }
+    await prisma.faxEvent.create({ data: { faxId: fax.id, type: "alert", detail: problem } });
+  } catch (err) {
+    console.error("owner alert failed", err); // tried again on the next sweep
+  }
+}
+
 function statusUrl(fax: Fax): string {
   return `${appUrl()}/f/${fax.token}`;
 }

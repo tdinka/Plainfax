@@ -53,6 +53,12 @@ export async function paidSession(sessionId: string): Promise<{ token: string; p
 }
 
 export async function refundPayment(paymentIntent: string): Promise<string> {
-  const r = await stripe().refunds.create({ payment_intent: paymentIntent, reason: "requested_by_customer" });
-  return r.id;
+  try {
+    const r = await stripe().refunds.create({ payment_intent: paymentIntent, reason: "requested_by_customer" });
+    return r.id;
+  } catch (err) {
+    // Refunded earlier (by hand, or just before a restart): the money is already back.
+    if ((err as { code?: string } | null)?.code === "charge_already_refunded") return "already_refunded";
+    throw err;
+  }
 }

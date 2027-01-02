@@ -23,6 +23,7 @@ Pay-per-fax web app: upload → price → pay once → fax sent → delivery con
 DRAFT → (paid) PAID → SENDING → DELIVERED, or → FAILED + refund.
 - Every step is idempotent: Stripe webhook, the return page and simulated pay can all call `markPaidAndSend`; only the first one sends.
 - Busy / no-answer failures retry once after a delay (`MAX_ATTEMPTS`); `catchUp()` on status checks picks up retries after a server restart.
+- `sweepStuck()` runs every minute (`src/instrumentation-node.ts`): it sends paid faxes that never went out, asks Telnyx about faxes with no report after 5 minutes, and retries failed refunds hourly. A second payment for the same fax is refunded automatically. Problems email the support address once (`alertOwner`).
 - Webhooks: `/api/webhooks/stripe` (signature checked with `STRIPE_WEBHOOK_SECRET`) and `/api/webhooks/telnyx` (Ed25519 signature with `TELNYX_PUBLIC_KEY`).
 - Mock line: numbers ending 0000 fail on purpose; others deliver after ~6 s.
 
